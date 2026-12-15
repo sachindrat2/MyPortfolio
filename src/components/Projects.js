@@ -196,7 +196,7 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen(repo))}
-      sx={{ ...glass, animationDelay: `${Math.min(index, 8) * 70}ms`, borderColor: featured ? 'rgba(230,184,0,0.45)' : undefined }}
+      sx={{ ...glass, animationDelay: `${Math.min(index, 8) * 70}ms`, borderColor: featured ? 'rgba(var(--primary-rgb), 0.45)' : undefined }}
     >
       <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
         <Typography component="h3" sx={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--text-primary)', flex: 1, wordBreak: 'break-word' }}>
@@ -223,7 +223,7 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
               label={t}
               size="small"
               onClick={(e) => { e.stopPropagation(); onTopic(t); }}
-              sx={{ bgcolor: 'rgba(70,143,215,0.15)', color: 'var(--primary)', fontSize: '0.75rem', height: 22 }}
+              sx={{ bgcolor: 'rgba(var(--primary-rgb), 0.15)', color: 'var(--primary)', fontSize: '0.75rem', height: 22 }}
             />
           ))}
         </Box>
@@ -247,7 +247,7 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
         </Button>
         {repo.homepage && (
           <Button size="small" variant="contained" startIcon={<LaunchIcon />} href={repo.homepage} target="_blank" rel="noopener noreferrer"
-            sx={{ textTransform: 'none', borderRadius: 3, background: 'linear-gradient(90deg, var(--secondary), var(--primary))' }}>
+            sx={{ textTransform: 'none', borderRadius: 3, background: 'var(--primary)', color: 'var(--on-primary)', boxShadow: 'none' }}>
             {t.projects.demo}
           </Button>
         )}
@@ -296,7 +296,7 @@ function ReadmeDialog({ repo, onClose }) {
 
   return (
     <Dialog open={!!repo} onClose={onClose} maxWidth="md" fullWidth
-      PaperProps={{ sx: { bgcolor: '#0f1522', backgroundImage: 'none', border: '1px solid var(--border)', borderRadius: '20px' } }}>
+      PaperProps={{ sx: { bgcolor: 'var(--bg-paper)', backgroundImage: 'none', border: '1px solid var(--border)', borderRadius: '20px' } }}>
       {repo && (
         <>
           <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, pr: 6 }}>
@@ -306,7 +306,7 @@ function ReadmeDialog({ repo, onClose }) {
               <CloseIcon />
             </IconButton>
           </DialogTitle>
-          <DialogContent dividers sx={{ borderColor: 'rgba(80,120,220,0.18)' }}>
+          <DialogContent dividers sx={{ borderColor: 'rgba(var(--primary-rgb), 0.18)' }}>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
               <Button size="small" variant="outlined" startIcon={<GitHubIcon />} href={repo.url} target="_blank" rel="noopener noreferrer" sx={{ textTransform: 'none' }}>
                 {t.projects.viewOnGithub}
@@ -318,7 +318,7 @@ function ReadmeDialog({ repo, onClose }) {
               )}
             </Box>
             {error && (
-              <Alert severity="info" sx={{ bgcolor: 'rgba(79,195,247,0.08)' }}>
+              <Alert severity="info" sx={{ bgcolor: 'var(--muted)' }}>
                 {error.code === 'none' ? t.projects.noReadme : t.projects.readmeError(error.status)}
               </Alert>
             )}
@@ -438,7 +438,7 @@ const Projects = () => {
               icon={l !== 'All' ? <span className="lang-dot" style={{ background: langColor(l), marginLeft: 8 }} /> : undefined}
               variant={lang === l ? 'filled' : 'outlined'}
               color={lang === l ? 'primary' : 'default'}
-              sx={{ color: lang === l ? '#fff' : 'var(--text-secondary)', borderColor: 'rgba(80,120,220,0.3)' }}
+              sx={{ color: lang === l ? 'var(--on-primary)' : 'var(--text-secondary)', borderColor: 'rgba(var(--primary-rgb), 0.3)' }}
             />
           ))}
         </Box>

@@ -26,9 +26,9 @@ const CHANNELS = [
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
     borderRadius: 3,
-    bgcolor: 'rgba(10,14,24,0.5)',
+    bgcolor: 'var(--input-bg)',
     '& fieldset': { borderColor: 'var(--border)' },
-    '&:hover fieldset': { borderColor: 'rgba(110,168,255,0.4)' },
+    '&:hover fieldset': { borderColor: 'rgba(var(--primary-rgb), 0.4)' },
     '&.Mui-focused fieldset': { borderColor: 'var(--primary)' },
   },
   '& .MuiInputLabel-root': { color: 'var(--text-secondary)' },
@@ -62,7 +62,7 @@ const Contact = () => {
     <Box id="contact" component="section" ref={ref} sx={sectionSx}>
       <Box sx={{ maxWidth: 1050, mx: 'auto' }}>
         <SectionHeader eyebrow={t.contact.eyebrow}
-          title={<>{t.contact.titlePre}<span className="gradient-text">{t.contact.titleHighlight}</span>{t.contact.titlePost}</>}
+          title={<>{t.contact.titlePre}<span className="gradient-text serif-accent">{t.contact.titleHighlight}</span>{t.contact.titlePost}</>}
           subtitle={t.contact.subtitle} />
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1.4fr' }, gap: 3 }}>
@@ -71,7 +71,7 @@ const Contact = () => {
             {CHANNELS.map((c, i) => (
               <Box key={c.href} className="spot-card reveal" style={{ '--delay': `${i * 90}ms` }} {...spotlightHandlers(4)}
                 sx={{ p: 2.5, display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Box sx={{ width: 46, height: 46, borderRadius: 3, display: 'grid', placeItems: 'center', color: '#0a0e18', background: 'linear-gradient(135deg, var(--primary), var(--secondary))', flexShrink: 0 }}>
+                <Box sx={{ width: 46, height: 46, borderRadius: 3, display: 'grid', placeItems: 'center', color: 'var(--primary)', background: 'rgba(var(--primary-rgb), 0.1)', border: '1px solid rgba(var(--primary-rgb), 0.22)', flexShrink: 0 }}>
                   {c.icon}
                 </Box>
                 <Box component="a" href={c.href} target="_blank" rel="noopener noreferrer" sx={{ flex: 1, minWidth: 0, textDecoration: 'none', color: 'inherit' }}>

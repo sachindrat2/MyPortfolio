@@ -9,7 +9,7 @@ const SKILLS = [
   { name: 'Kotlin', group: 'Mobile', color: '#A97BFF' },
   { name: 'Jetpack Compose', group: 'Mobile', color: '#4285F4' },
   { name: 'Kotlin Multiplatform', group: 'Mobile', color: '#7F52FF' },
-  { name: 'Compose Multiplatform', group: 'Mobile', color: '#6ea8ff' },
+  { name: 'Compose Multiplatform', group: 'Mobile', color: '#087CFA' },
   { name: 'Android Native', group: 'Mobile', color: '#3DDC84' },
   { name: 'Flutter', group: 'Mobile', color: '#02569B' },
   { name: 'Dart', group: 'Mobile', color: '#00B4AB' },
@@ -18,10 +18,10 @@ const SKILLS = [
   { name: 'JavaScript', group: 'Web', color: '#f1e05a' },
   { name: 'HTML & CSS', group: 'Web', color: '#e34c26' },
   { name: 'Material UI', group: 'Web', color: '#007FFF' },
-  { name: 'REST APIs', group: 'Backend', color: '#ffd54f' },
+  { name: 'REST APIs', group: 'Backend', color: '#F2A93B' },
   { name: 'Firebase', group: 'Backend', color: '#FFCA28' },
   { name: 'Cloud services', group: 'Backend', color: '#4fc3f7' },
-  { name: 'AI integration', group: 'Backend', color: '#a78bfa' },
+  { name: 'AI integration', group: 'Backend', color: '#D97757' },
   { name: 'Git & GitHub', group: 'Tools', color: '#F05032' },
   { name: 'Android Studio', group: 'Tools', color: '#3DDC84' },
   { name: 'Figma', group: 'Tools', color: '#F24E1E' },
@@ -47,10 +47,10 @@ const Skills = () => {
               <Box key={g} component="button" role="tab" aria-selected={group === g} onClick={() => setGroup(g)}
                 sx={{
                   border: 0, font: 'inherit', cursor: 'pointer', px: 2.2, py: 0.9, borderRadius: 999, fontSize: '0.92rem', fontWeight: 500,
-                  color: group === g ? '#0a0e18' : 'var(--text-secondary)',
-                  background: group === g ? 'linear-gradient(90deg, var(--primary), var(--secondary))' : 'transparent',
+                  color: group === g ? 'var(--on-primary)' : 'var(--text-secondary)',
+                  background: group === g ? 'var(--primary)' : 'transparent',
                   transition: 'all 0.25s',
-                  '&:hover': { color: group === g ? '#0a0e18' : 'var(--text-primary)' },
+                  '&:hover': { color: group === g ? 'var(--on-primary)' : 'var(--text-primary)' },
                 }}>
                 {t.skills.groups[g] || g}
               </Box>

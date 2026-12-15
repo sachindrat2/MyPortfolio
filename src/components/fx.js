@@ -36,9 +36,8 @@ export function Preloader() {
       <svg viewBox="0 0 120 60" className="preloader-logo">
         <defs>
           <linearGradient id="pl-grad" x1="0" x2="1">
-            <stop offset="0%" stopColor="#6ea8ff" />
-            <stop offset="50%" stopColor="#a78bfa" />
-            <stop offset="100%" stopColor="#ffd54f" />
+            <stop offset="0%" style={{ stopColor: 'var(--primary)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--secondary)' }} />
           </linearGradient>
         </defs>
         <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle">ST.</text>
@@ -111,8 +110,18 @@ export function ParticleField({ density = 0.00009, linkDistance = 130 }) {
     const canvas = canvasRef.current;
     if (!canvas || prefersReducedMotion()) return undefined;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const colors = ['110,168,255', '167,139,250', '255,213,79'];
+    // Colours come from the theme tokens, so particles follow dark/light mode.
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      return [cs.getPropertyValue('--primary-rgb'), cs.getPropertyValue('--secondary-rgb'), cs.getPropertyValue('--fg-rgb')]
+        .map((v) => v.trim().replace(/\s+/g, '') || '255,90,67');
+    };
+    let colors = readColors();
+    const recolor = () => { colors = readColors(); particles.forEach((p, i) => { p.c = colors[i % 3 === 0 ? 2 : i % 2]; }); };
+    const themeObserver = new MutationObserver(recolor);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     let w = 0, h = 0, particles = [], frame, visible = true;
     const mouse = { x: -9999, y: -9999 };
 
@@ -125,8 +134,9 @@ export function ParticleField({ density = 0.00009, linkDistance = 130 }) {
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.8 + 0.6, c: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * 1.8 + 0.6, c: '',
       }));
+      recolor();
     };
 
     const tick = () => {
@@ -178,6 +188,7 @@ export function ParticleField({ density = 0.00009, linkDistance = 130 }) {
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);
@@ -273,7 +284,7 @@ export function Marquee({ items, reverse = false, speed = 38 }) {
 /* ---------------------------------------------------------------- */
 export function burst(x, y, count = 26) {
   if (prefersReducedMotion()) return;
-  const colors = ['#6ea8ff', '#a78bfa', '#ffd54f', '#4ade80', '#f472b6'];
+  const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)', 'var(--text-primary)', '#F2A93B'];
   const layer = document.createElement('div');
   layer.className = 'burst-layer';
   document.body.appendChild(layer);

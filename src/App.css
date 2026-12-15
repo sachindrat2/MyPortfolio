@@ -31,13 +31,13 @@
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  color: #0a0e18;
-  background: linear-gradient(90deg, var(--accent), #ffb547);
-  box-shadow: 0 10px 30px rgba(255, 213, 79, 0.25);
+  color: var(--bg-default);
+  background: var(--text-primary);
+  box-shadow: 0 10px 30px rgba(var(--shadow-rgb), 0.3);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .hire-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 40px rgba(255, 213, 79, 0.4);
+  box-shadow: 0 16px 40px rgba(var(--shadow-rgb), 0.4);
 }
-.hire-btn .status-dot { background: #166534; }
+.hire-btn .status-dot { background: var(--primary); }

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
   <link rel="icon" href="%PUBLIC_URL%/assets/profile.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0e18" />
+    <meta name="theme-color" content="#0E0D0C" />
     <meta
       name="description"
       content="Portfolio of Sachindra Kr. Thakur, Software Engineer: Android, Kotlin Multiplatform, Flutter and React projects."
@@ -24,6 +24,17 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+    <script>
+      // Apply saved / system theme before React loads, so there's no flash of the wrong colours.
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#F6F2EC' : '#0E0D0C');
+        } catch (e) {}
+      })();
+    </script>
     <title>Sachindra Kr. Thakur · Software Engineer</title>
   </head>
   <body>

@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Zoom from '@mui/material/Zoom';
@@ -14,25 +12,10 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import { LanguageProvider, useI18n } from './i18n';
+import { ThemeModeProvider } from './theme';
 import { Preloader, CustomCursor, Marquee, burst } from './components/fx';
 
 const TECH = ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Flutter', 'Dart', 'Android', 'Compose Multiplatform', 'React', 'Firebase', 'REST APIs', 'Material UI', 'Figma'];
-
-const theme = createTheme({
-  palette: {
-    mode: 'dark',
-    background: { default: '#0a0e18', paper: '#111827' },
-    primary: { main: '#6ea8ff' },
-    secondary: { main: '#a78bfa' },
-    warning: { main: '#ffd54f' },
-    info: { main: '#4fc3f7' },
-    text: { primary: '#e8eefc', secondary: '#9aa8c7' },
-  },
-  typography: {
-    fontFamily: "'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-  },
-  shape: { borderRadius: 12 },
-});
 
 function Shell() {
   const { t } = useI18n();
@@ -84,12 +67,11 @@ function Shell() {
 
 function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <ThemeModeProvider>
       <LanguageProvider>
         <Shell />
       </LanguageProvider>
-    </ThemeProvider>
+    </ThemeModeProvider>
   );
 }
 

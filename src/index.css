@@ -1,19 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap');
+
+/*
+ * "Vermilion & Ink" design tokens.
+ * Vermilion (朱色) of Japanese torii gates + the crimson of Nepal's flag,
+ * on warm ink-black (dark) or warm paper (light). One accent, warm neutrals.
+ * *-rgb variables let us write rgba(var(--primary-rgb), 0.2).
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-default: #0E0D0C;
+  --bg-paper: #171513;
+  --bg-elevated: #1D1A17;
+  --glass: rgba(23, 21, 19, 0.62);
+  --glass-strong: rgba(23, 21, 19, 0.9);
+  --input-bg: rgba(14, 13, 12, 0.6);
+  --code-bg: #12100E;
+  --border: rgba(243, 238, 230, 0.09);
+  --border-strong: rgba(243, 238, 230, 0.18);
+  --primary: #FF5A43;
+  --primary-rgb: 255, 90, 67;
+  --secondary: #FF9466;
+  --secondary-rgb: 255, 148, 102;
+  --accent: #FFB59E;
+  --on-primary: #160B08;
+  --text-primary: #F3EEE6;
+  --text-secondary: #A39C92;
+  --fg-rgb: 243, 238, 230;
+  --shadow-rgb: 0, 0, 0;
+  --muted: #221F1C;
+  --gradient: linear-gradient(110deg, #FF5A43 0%, #FF9466 55%, #FFC7A8 100%);
+  --blob-opacity: 0.2;
+  --grain-opacity: 0.05;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-default: #F6F2EC;
+  --bg-paper: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-strong: rgba(255, 252, 248, 0.92);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --code-bg: #F1ECE4;
+  --border: rgba(23, 20, 15, 0.09);
+  --border-strong: rgba(23, 20, 15, 0.2);
+  --primary: #C8301A;
+  --primary-rgb: 200, 48, 26;
+  --secondary: #E8692E;
+  --secondary-rgb: 232, 105, 46;
+  --accent: #B83A1E;
+  --on-primary: #FFFFFF;
+  --text-primary: #17140F;
+  --text-secondary: #5F5850;
+  --fg-rgb: 23, 20, 15;
+  --shadow-rgb: 60, 40, 20;
+  --muted: #ECE6DD;
+  --gradient: linear-gradient(110deg, #C8301A 0%, #E8692E 60%, #F09A5B 100%);
+  --blob-opacity: 0.16;
+  --grain-opacity: 0.035;
+}
 
 :root {
-  --bg-default: #0a0e18;
-  --bg-paper: #111827;
-  --glass: rgba(17, 24, 39, 0.62);
-  --glass-strong: rgba(17, 24, 39, 0.85);
-  --border: rgba(130, 160, 255, 0.14);
-  --primary: #6ea8ff;
-  --secondary: #a78bfa;
-  --accent: #ffd54f;
-  --text-primary: #e8eefc;
-  --text-secondary: #9aa8c7;
-  --muted: #1b2336;
-  --gradient: linear-gradient(120deg, #6ea8ff 0%, #a78bfa 50%, #ffd54f 100%);
-  --font-display: 'Space Grotesk', 'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+}
+
+/* Smooth colour cross-fade only while switching theme */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, fill 0.4s ease !important;
 }
 
 html { scroll-behavior: smooth; }
@@ -29,25 +87,52 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: rgba(110, 168, 255, 0.35); }
+/* Subtle film grain for warmth (very cheap: one tiny SVG) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: rgba(var(--primary-rgb), 0.3); }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 ::-webkit-scrollbar { width: 10px; background: var(--bg-default); }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary), var(--secondary)); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(var(--fg-rgb), 0.18); border-radius: 8px; border: 2px solid var(--bg-default); }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-/* Gradient text helper */
+/* Accent text: warm gradient that slowly shifts */
 .gradient-text {
   background: var(--gradient);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 6s linear infinite;
+  animation: shine 8s linear infinite alternate;
 }
-@keyframes shine { to { background-position: 200% center; } }
+@keyframes shine { to { background-position: 100% center; } }
+
+/* Editorial italic serif for highlighted words (Latin only) */
+.serif-accent {
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+  padding-right: 0.06em; /* keep the italic overhang from being clipped */
+}
+:lang(ja) .serif-accent:not(.latin),
+:lang(ne) .serif-accent:not(.latin) {
+  font-family: inherit !important;
+  font-style: normal;
+  font-weight: 700 !important;
+}
 
 /* Scroll-reveal (toggled by useReveal) */
 /* Uses an animation (not a transition) so hover transitions on the same element stay snappy. */
@@ -61,12 +146,12 @@ code {
   to { opacity: 1; transform: none; }
 }
 
-/* Glass card with cursor spotlight (use with useSpotlight) */
+/* Card with cursor spotlight */
 .spot-card {
   position: relative;
   background: var(--glass);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 18px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
@@ -76,12 +161,15 @@ code {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 168, 255, 0.16), transparent 45%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--primary-rgb), 0.12), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
 }
-.spot-card:hover { border-color: rgba(110, 168, 255, 0.45); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+.spot-card:hover {
+  border-color: rgba(var(--primary-rgb), 0.4);
+  box-shadow: 0 18px 44px rgba(var(--shadow-rgb), 0.28);
+}
 .spot-card:hover::before { opacity: 1; }
 .spot-card > * { position: relative; }
 
@@ -95,4 +183,4 @@ code {
 :lang(ja) h1, :lang(ja) h2, :lang(ne) h1, :lang(ne) h2 { line-height: 1.3 !important; letter-spacing: 0 !important; }
 :lang(ja) p, :lang(ne) p { line-height: 1.9; }
 :lang(ne) h1, :lang(ne) h2, :lang(ne) h3 { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif !important; }
-:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif !important; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { font-family: 'Bricolage Grotesque', 'Noto Sans JP', sans-serif !important; }

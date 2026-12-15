@@ -39,12 +39,12 @@ const Services = () => {
               sx={{ p: 3.5, display: 'flex', flexDirection: 'column', '&:hover .svc-icon': { transform: 'rotate(-8deg) scale(1.1)' } }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
                 <Box className="svc-icon" sx={{
-                  width: 52, height: 52, borderRadius: 3, display: 'grid', placeItems: 'center', color: '#0a0e18',
-                  background: 'linear-gradient(135deg, var(--primary), var(--secondary))', transition: 'transform 0.3s',
+                  width: 52, height: 52, borderRadius: 3, display: 'grid', placeItems: 'center', color: 'var(--primary)',
+                  background: 'rgba(var(--primary-rgb), 0.1)', border: '1px solid rgba(var(--primary-rgb), 0.22)', transition: 'transform 0.3s',
                 }}>
                   {s.icon}
                 </Box>
-                <Typography sx={{ fontFamily: 'var(--font-display)', color: 'rgba(255,255,255,0.12)', fontWeight: 700, fontSize: '2rem', lineHeight: 1 }}>
+                <Typography sx={{ fontFamily: 'var(--font-display)', color: 'rgba(var(--fg-rgb), 0.12)', fontWeight: 700, fontSize: '2rem', lineHeight: 1 }}>
                   0{i + 1}
                 </Typography>
               </Box>

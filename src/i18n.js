@@ -16,6 +16,7 @@ const en = {
   nav: {
     home: 'Home', services: 'Services', skills: 'Skills', projects: 'Projects', contact: 'Contact',
     openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', backToTop: 'Back to top',
+    toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
   },
   hero: {
     status: 'Available for new projects',
@@ -79,6 +80,7 @@ const ja = {
   nav: {
     home: 'ホーム', services: 'サービス', skills: 'スキル', projects: 'プロジェクト', contact: 'お問い合わせ',
     openMenu: 'メニューを開く', closeMenu: 'メニューを閉じる', language: '言語', backToTop: 'トップへ戻る',
+    toLight: 'ライトモードに切り替え', toDark: 'ダークモードに切り替え',
   },
   hero: {
     status: '新規プロジェクト受付中',
@@ -142,6 +144,7 @@ const ne = {
   nav: {
     home: 'गृहपृष्ठ', services: 'सेवाहरू', skills: 'सीपहरू', projects: 'परियोजनाहरू', contact: 'सम्पर्क',
     openMenu: 'मेनु खोल्नुहोस्', closeMenu: 'मेनु बन्द गर्नुहोस्', language: 'भाषा', backToTop: 'माथि फर्कनुहोस्',
+    toLight: 'लाइट मोडमा बदल्नुहोस्', toDark: 'डार्क मोडमा बदल्नुहोस्',
   },
   hero: {
     status: 'नयाँ परियोजनाका लागि उपलब्ध',

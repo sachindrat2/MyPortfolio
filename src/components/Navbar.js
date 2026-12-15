@@ -5,6 +5,7 @@ import Drawer from '@mui/material/Drawer';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 import { useI18n } from '../i18n';
 
 const navLinks = [
@@ -25,12 +26,12 @@ const linkSx = (active) => ({
   cursor: 'pointer',
   fontSize: '0.95rem',
   fontWeight: 500,
-  color: active ? '#0a0e18' : 'var(--text-secondary)',
-  background: active ? 'linear-gradient(90deg, var(--primary), var(--secondary))' : 'transparent',
+  color: active ? 'var(--on-primary)' : 'var(--text-secondary)',
+  background: active ? 'var(--primary)' : 'transparent',
   transition: 'color 0.2s, background 0.25s',
   border: 0,
   font: 'inherit',
-  '&:hover': { color: active ? '#0a0e18' : 'var(--text-primary)' },
+  '&:hover': { color: active ? 'var(--on-primary)' : 'var(--text-primary)' },
 });
 
 const Navbar = () => {
@@ -80,7 +81,7 @@ const Navbar = () => {
             border: '1px solid var(--border)',
             backdropFilter: 'blur(14px)',
             WebkitBackdropFilter: 'blur(14px)',
-            boxShadow: scrolled ? '0 10px 30px rgba(0,0,0,0.35)' : 'none',
+            boxShadow: scrolled ? '0 10px 30px rgba(var(--shadow-rgb), 0.35)' : 'none',
             transition: 'background 0.3s, box-shadow 0.3s',
           }}
         >
@@ -97,6 +98,7 @@ const Navbar = () => {
             ))}
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: { md: 1 } }}>
+            <ThemeToggle />
             <LanguageSwitcher />
             <IconButton onClick={() => setDrawerOpen(true)} aria-label={t.nav.openMenu} sx={{ display: { md: 'none' }, color: 'var(--text-primary)' }}>
               <MenuIcon />

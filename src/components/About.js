@@ -71,7 +71,7 @@ const About = () => {
             sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: { xs: '2.6rem', sm: '3.4rem', md: '4.2rem' }, lineHeight: 1.05, mt: 3, mb: 2 }}>
             {/* key={lang text} replays the letter animation when the language changes */}
             <SplitText key={t.hero.pre} text={t.hero.pre} delay={100} />
-            <SplitText text="Sachindra" className="gradient-text" delay={100 + t.hero.pre.length * 45} />
+            <SplitText text="Sachindra" className="gradient-text serif-accent latin" delay={100 + t.hero.pre.length * 45} />
             <br />
             <SplitText text="Kr. Thakur" delay={500 + t.hero.pre.length * 45} />
             <SplitText key={t.hero.post} text={t.hero.post} delay={950 + t.hero.pre.length * 45} />

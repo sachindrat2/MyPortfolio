@@ -27,7 +27,7 @@
 }
 @keyframes drawLogo { to { stroke-dashoffset: 0; } }
 @keyframes fillLogo { to { fill: url(#pl-grad); } }
-.preloader-bar { width: 140px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.preloader-bar { width: 140px; height: 2px; border-radius: 2px; background: rgba(var(--fg-rgb), 0.08); overflow: hidden; }
 .preloader-bar span {
   display: block;
   height: 100%;
@@ -63,15 +63,15 @@
   width: 36px;
   height: 36px;
   margin: -18px 0 0 -18px;
-  border: 1.5px solid rgba(110, 168, 255, 0.6);
+  border: 1.5px solid rgba(var(--primary-rgb), 0.6);
   transition: width 0.25s, height 0.25s, margin 0.25s, background 0.25s, border-color 0.25s, opacity 0.2s;
 }
 .cursor-ring--hover {
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
-  background: rgba(110, 168, 255, 0.1);
-  border-color: rgba(167, 139, 250, 0.8);
+  background: rgba(var(--primary-rgb), 0.1);
+  border-color: rgba(var(--secondary-rgb), 0.8);
 }
 .cursor-ring--down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .cursor--hidden { opacity: 0; }
@@ -127,7 +127,7 @@
   padding: 1.1rem 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  background: rgba(17, 24, 39, 0.45);
+  background: var(--glass);
   backdrop-filter: blur(6px);
   mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
@@ -193,3 +193,8 @@
   .preloader-logo text { fill: url(#pl-grad); stroke-dashoffset: 0; }
   .eyebrow-line { transform: none; }
 }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle-icon { display: inline-flex; animation: toggleIn 0.45s cubic-bezier(.22, 1, .36, 1); }
+@keyframes toggleIn { from { transform: rotate(-90deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.MuiIconButton-root.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }

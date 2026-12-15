@@ -21,8 +21,8 @@ const LanguageSwitcher = () => {
         aria-haspopup="menu"
         sx={{
           textTransform: 'none', borderRadius: 999, px: 1.6, minWidth: 0, fontWeight: 600, fontSize: '0.88rem',
-          color: 'var(--text-primary)', border: '1px solid var(--border)', bgcolor: 'rgba(255,255,255,0.03)',
-          '&:hover': { borderColor: 'var(--primary)', bgcolor: 'rgba(110,168,255,0.08)' },
+          color: 'var(--text-primary)', border: '1px solid var(--border)', bgcolor: 'rgba(var(--fg-rgb), 0.03)',
+          '&:hover': { borderColor: 'var(--primary)', bgcolor: 'rgba(var(--primary-rgb), 0.08)' },
         }}
       >
         {current.short}
