@@ -77,8 +77,12 @@ const About = () => {
             <SplitText key={t.hero.post} text={t.hero.post} delay={950 + t.hero.pre.length * 45} />
           </Typography>
 
+          <Box className="reveal position-badge" style={{ '--delay': '140ms' }} sx={{ mx: { xs: 'auto', md: 0 } }}>
+            {t.hero.position}
+          </Box>
+
           <Typography className="reveal" style={{ '--delay': '160ms' }}
-            sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.3rem', md: '1.6rem' }, color: 'var(--text-secondary)', mb: 3, minHeight: '2.2em' }}>
+            sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.3rem', md: '1.6rem' }, color: 'var(--text-secondary)', mt: 2, mb: 3, minHeight: '2.2em' }}>
             <span style={{ color: 'var(--text-primary)' }}>{role}</span>
             <span className="caret" aria-hidden>|</span>
           </Typography>

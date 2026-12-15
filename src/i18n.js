@@ -12,7 +12,7 @@ export const LANGUAGES = [
 ];
 
 const en = {
-  meta: { title: 'Sachindra Kr. Thakur · Mobile & Cross-platform Engineer' },
+  meta: { title: 'Sachindra Kr. Thakur · Software Engineer' },
   nav: {
     home: 'Home', services: 'Services', skills: 'Skills', projects: 'Projects', contact: 'Contact',
     openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', backToTop: 'Back to top',
@@ -21,6 +21,7 @@ const en = {
     status: 'Available for new projects',
     pre: "Hi, I'm ",
     post: '',
+    position: 'Software Engineer',
     roles: ['Android Engineer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'],
     intro: 'I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web, I turn ideas into beautiful, scalable products using Kotlin, Compose, and cross-platform tech.',
     more: 'I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps. My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code, and collaborating with teams to launch products that stand out.',
@@ -74,7 +75,7 @@ const en = {
 };
 
 const ja = {
-  meta: { title: 'Sachindra Kr. Thakur · モバイル／クロスプラットフォームエンジニア' },
+  meta: { title: 'Sachindra Kr. Thakur · ソフトウェアエンジニア' },
   nav: {
     home: 'ホーム', services: 'サービス', skills: 'スキル', projects: 'プロジェクト', contact: 'お問い合わせ',
     openMenu: 'メニューを開く', closeMenu: 'メニューを閉じる', language: '言語', backToTop: 'トップへ戻る',
@@ -83,6 +84,7 @@ const ja = {
     status: '新規プロジェクト受付中',
     pre: 'こんにちは、',
     post: 'です。',
+    position: 'ソフトウェアエンジニア',
     roles: ['Androidエンジニア', 'Kotlin Multiplatform開発者', 'Flutter開発者', 'フルスタック開発者'],
     intro: 'デザイン、コード、AIを融合させたシームレスなデジタル体験をつくっています。モバイルアプリからフルスタックWebまで、Kotlin・Compose・クロスプラットフォーム技術を駆使して、アイデアを美しくスケーラブルなプロダクトへと形にします。',
     more: 'モダンなUI/UX、クラウドネイティブなソリューション、AIの統合を得意とし、スマートでユーザー中心のアプリを提供しています。Kotlin Multiplatform、Flutter、クラウドAPIなど幅広い技術を扱い、高速なプロトタイピング、クリーンなコード、チームとの協働を通じて、際立つプロダクトのリリースに取り組んでいます。',
@@ -136,7 +138,7 @@ const ja = {
 };
 
 const ne = {
-  meta: { title: 'Sachindra Kr. Thakur · मोबाइल तथा क्रस-प्लेटफर्म इन्जिनियर' },
+  meta: { title: 'Sachindra Kr. Thakur · सफ्टवेयर इन्जिनियर' },
   nav: {
     home: 'गृहपृष्ठ', services: 'सेवाहरू', skills: 'सीपहरू', projects: 'परियोजनाहरू', contact: 'सम्पर्क',
     openMenu: 'मेनु खोल्नुहोस्', closeMenu: 'मेनु बन्द गर्नुहोस्', language: 'भाषा', backToTop: 'माथि फर्कनुहोस्',
@@ -145,6 +147,7 @@ const ne = {
     status: 'नयाँ परियोजनाका लागि उपलब्ध',
     pre: 'नमस्ते, म ',
     post: ' हुँ',
+    position: 'सफ्टवेयर इन्जिनियर',
     roles: ['एन्ड्रोइड इन्जिनियर', 'Kotlin Multiplatform डेभलपर', 'Flutter डेभलपर', 'फुल-स्ट्याक डेभलपर'],
     intro: 'म डिजाइन, कोड र AI लाई जोडेर सहज डिजिटल अनुभवहरू निर्माण गर्छु। मोबाइल एपदेखि फुल-स्ट्याक वेबसम्म, Kotlin, Compose र क्रस-प्लेटफर्म प्रविधि प्रयोग गरेर विचारहरूलाई सुन्दर र स्केलेबल उत्पादनमा बदल्छु।',
     more: 'आधुनिक UI/UX, क्लाउड-नेटिभ समाधान, र AI एकीकरणमार्फत स्मार्ट तथा प्रयोगकर्ता-केन्द्रित एपहरू बनाउनु मेरो विशेषता हो। Kotlin Multiplatform, Flutter र क्लाउड API मेरा मुख्य औजार हुन्। छिटो प्रोटोटाइपिङ, सफा कोड, र टिमसँगको सहकार्यमार्फत फरक देखिने उत्पादनहरू सार्वजनिक गर्न मलाई रमाइलो लाग्छ।',
