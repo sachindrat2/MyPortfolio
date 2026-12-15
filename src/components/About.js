@@ -1,183 +1,136 @@
-
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
-import Avatar from '@mui/material/Avatar';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
+import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import { useState } from 'react';
+import EmailIcon from '@mui/icons-material/Email';
+import DownloadIcon from '@mui/icons-material/Download';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { useReveal, spotlightHandlers } from './ui';
+import './About.css';
 
+const PUBLIC = process.env.PUBLIC_URL || '';
+
+const ROLES = ['Android Engineer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'];
+
+const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/sachindrat2', icon: <GitHubIcon /> },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sachindra-thakur-280077139/', icon: <LinkedInIcon /> },
+  { label: 'Email', href: 'mailto:sachindrathakur570@gmail.com', icon: <EmailIcon /> },
+];
+
+const BADGES = [
+  { label: 'Kotlin', top: '8%', left: '-12%', delay: '0s' },
+  { label: 'Jetpack Compose', top: '72%', left: '-18%', delay: '1.2s' },
+  { label: 'Flutter', top: '18%', right: '-14%', delay: '0.6s' },
+  { label: 'KMP', top: '82%', right: '-8%', delay: '1.8s' },
+];
+
+function useTypewriter(words, speed = 70, pause = 1600) {
+  const [text, setText] = useState('');
+  const [i, setI] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const word = words[i % words.length];
+    let t;
+    if (!deleting && text === word) t = setTimeout(() => setDeleting(true), pause);
+    else if (deleting && text === '') { setDeleting(false); setI((n) => n + 1); }
+    else t = setTimeout(() => setText(word.slice(0, text.length + (deleting ? -1 : 1))), deleting ? speed / 2 : speed);
+    return () => clearTimeout(t);
+  }, [text, deleting, i, words, speed, pause]);
+
+  return text;
+}
 
 const About = () => {
+  const ref = useReveal();
+  const role = useTypewriter(ROLES);
   const [showMore, setShowMore] = useState(false);
-  const introShort = (
-    <>
-      <strong>Sachindra kr.Thakur</strong> — I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web, I turn ideas into beautiful, scalable products using the latest in Kotlin, Compose, and cross-platform tech. Let’s build what’s next.
-    </>
-  );
-  const introFull = (
-    <>
-      {introShort}
-      <br/><br/>
-      I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps. My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code, and collaborating with teams to launch products that stand out in today’s fast-moving tech landscape.
-    </>
-  );
+
   return (
-  <Box id="about" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', background: 'transparent', zIndex: 2, px: { xs: 1, sm: 2, md: 4 }, mt: { xs: 14, sm: 16, md: 18 } }}>
-      <Card sx={{
-        maxWidth: 900,
-        width: '100%',
-        background: 'rgba(35,39,58,0.82)',
-        boxShadow: '0 8px 32px 0 rgba(0,0,0,0.28)',
-        borderRadius: 6,
-        p: { xs: 3, sm: 4, md: 6 },
-        border: '1.5px solid rgba(80,120,220,0.18)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-        transition: 'box-shadow 0.2s, border 0.2s',
-      }}>
-        <Box sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
-          alignItems: { xs: 'center', md: 'center' },
-          justifyContent: 'center',
-          py: 4,
-          px: { xs: 2, md: 6 },
-          gap: { xs: 6, md: 10 },
-          width: '100%',
-          maxWidth: 900,
-          margin: '0 auto',
-        }}>
-          {/* Image Left Side */}
-          <Box
-            sx={{
-              width: { xs: 180, sm: 220, md: 260 },
-              height: { xs: 220, sm: 300, md: 340 },
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 14,
-              overflow: 'hidden',
-              boxShadow: '0 8px 24px 0 rgba(0,87,255,0.08)',
-              background: 'var(--muted)',
-            }}
-          >
-            <Box
-              sx={{
-                position: 'relative',
-                width: '100%',
-                height: '100%',
-                borderRadius: 10,
-                overflow: 'hidden',
-                boxShadow: '0 12px 36px 0 rgba(35,35,91,0.22)',
-                border: '4px solid',
-                borderImage: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) 1',
-                background: 'rgba(255,255,255,0.10)',
-              }}
-            >
-              <Box
-                component="img"
-                src="assets/profile.jpg"
-                alt="Profile Photo"
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center',
-                  borderRadius: 10,
-                  boxShadow: '0 8px 32px 0 rgba(25,118,210,0.18)',
-                  filter: 'brightness(1.05) saturate(1.1)',
-                  transform: 'rotateY(18deg) rotateX(8deg)',
-                  transition: 'transform 0.4s',
-                  willChange: 'transform',
-                  background: '#23273a',
-                  '&:hover': {
-                    transform: 'rotateY(0deg) rotateX(0deg) scale(1.06)',
-                    boxShadow: '0 20px 56px 0 rgba(25,118,210,0.28)',
-                  },
-                }}
-              />
-            </Box>
+    <Box id="about" ref={ref} component="section"
+      sx={{ position: 'relative', zIndex: 2, minHeight: '100vh', display: 'flex', alignItems: 'center', px: { xs: 2, sm: 4 }, pt: { xs: 14, md: 10 }, pb: 8 }}>
+      <Box sx={{ maxWidth: 1150, mx: 'auto', width: '100%', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.25fr 1fr' }, gap: { xs: 8, md: 6 }, alignItems: 'center' }}>
+        {/* Text */}
+        <Box sx={{ textAlign: { xs: 'center', md: 'left' }, order: { xs: 2, md: 1 } }}>
+          <Box className="reveal status-pill" sx={{ mx: { xs: 'auto', md: 0 } }}>
+            <span className="status-dot" /> Available for new projects
           </Box>
-          {/* About Content Right Side */}
-          <Box sx={{
-            flex: 1,
-            minWidth: 260,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: { xs: 'center', md: 'center' },
-            textAlign: { xs: 'center', md: 'center' },
-            alignSelf: { xs: 'center', md: 'center' },
-          }}>
-            <Typography variant="h4" sx={{ fontWeight: 700, mb: 3, color: 'var(--primary)', letterSpacing: 1 }}>
-              About Me
+
+          <Typography component="h1" className="reveal" style={{ '--delay': '80ms' }}
+            sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: { xs: '2.6rem', sm: '3.4rem', md: '4.2rem' }, lineHeight: 1.05, mt: 3, mb: 2 }}>
+            Hi, I'm <span className="gradient-text">Sachindra</span>
+            <br />Kr. Thakur
+          </Typography>
+
+          <Typography className="reveal" style={{ '--delay': '160ms' }}
+            sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.3rem', md: '1.6rem' }, color: 'var(--text-secondary)', mb: 3, minHeight: '2.2em' }}>
+            <span style={{ color: 'var(--text-primary)' }}>{role}</span>
+            <span className="caret" aria-hidden>|</span>
+          </Typography>
+
+          <Typography className="reveal" style={{ '--delay': '240ms' }}
+            sx={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.75, maxWidth: 560, mx: { xs: 'auto', md: 0 } }}>
+            I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web,
+            I turn ideas into beautiful, scalable products using Kotlin, Compose, and cross-platform tech.
+          </Typography>
+          <Box sx={{ display: 'grid', gridTemplateRows: showMore ? '1fr' : '0fr', transition: 'grid-template-rows 0.4s ease' }}>
+            <Typography sx={{ overflow: 'hidden', color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.75, maxWidth: 560, mx: { xs: 'auto', md: 0 }, pt: showMore ? 2 : 0 }}>
+              I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps.
+              My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code,
+              and collaborating with teams to launch products that stand out.
             </Typography>
-            <Typography
-              variant="body1"
-              sx={{
-                mb: 4,
-                color: 'var(--text-primary)',
-                fontSize: '1.15rem',
-                lineHeight: 1.7,
-                fontFamily: `'Poppins', 'Georgia', 'Times New Roman', serif`,
-                letterSpacing: 0.1,
-                fontStyle: 'italic',
-              }}
-            >
-              {showMore ? introFull : introShort}
-            </Typography>
-            <Button
-              variant="text"
-              color="primary"
-              sx={{ mb: 2, fontWeight: 500, fontSize: '1rem', textTransform: 'none' }}
-              onClick={() => setShowMore(v => !v)}
-            >
-              {showMore ? 'Show Less' : 'Show More'}
+          </Box>
+          <Button onClick={() => setShowMore((v) => !v)} size="small" sx={{ textTransform: 'none', mt: 1, color: 'var(--primary)', px: 0 }}>
+            {showMore ? 'Show less' : 'More about me'}
+          </Button>
+
+          <Box className="reveal" style={{ '--delay': '320ms' }}
+            sx={{ display: 'flex', gap: 2, mt: 4, flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}>
+            <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+              className="btn-primary">
+              View my work
             </Button>
-            <Button
-              variant="contained"
-              color="primary"
-              sx={{ mt: 1, borderRadius: 4, fontWeight: 600, background: 'linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%)', color: '#fff', boxShadow: '0 2px 8px rgba(35,43,91,0.10)', px: 4, py: 1.5, fontSize: '1rem' }}
-              href="/cv.pdf"
-              download
-            >
+            <Button variant="outlined" startIcon={<DownloadIcon />} href={`${PUBLIC}/cv.pdf`} download className="btn-ghost">
               Download CV
             </Button>
-            <Stack direction="row" spacing={2} justifyContent="center" alignItems="center" sx={{ mt: 3 }}>
-              <IconButton
-                component="a"
-                href="https://www.linkedin.com/in/sachindra-thakur-280077139/"
-                target="_blank"
-                rel="noopener noreferrer"
-                color="primary"
-                aria-label="LinkedIn"
-                sx={{ bgcolor: 'background.paper', borderRadius: 2, boxShadow: 1, '&:hover': { bgcolor: 'var(--primary)', color: '#fff' } }}
-              >
-                <LinkedInIcon fontSize="large" />
-              </IconButton>
-              <IconButton
-                component="a"
-                href="https://github.com/sachindrat2"
-                target="_blank"
-                rel="noopener noreferrer"
-                color="primary"
-                aria-label="GitHub"
-                sx={{ bgcolor: 'background.paper', borderRadius: 2, boxShadow: 1, '&:hover': { bgcolor: 'var(--primary)', color: '#fff' } }}
-              >
-                <GitHubIcon fontSize="large" />
-              </IconButton>
-            </Stack>
+          </Box>
+
+          <Box className="reveal" style={{ '--delay': '400ms' }}
+            sx={{ display: 'flex', gap: 1.5, mt: 4, justifyContent: { xs: 'center', md: 'flex-start' } }}>
+            {SOCIALS.map((s) => (
+              <Tooltip key={s.label} title={s.label}>
+                <IconButton component="a" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn">
+                  {s.icon}
+                </IconButton>
+              </Tooltip>
+            ))}
           </Box>
         </Box>
-      </Card>
+
+        {/* Photo */}
+        <Box className="reveal" style={{ '--delay': '200ms' }} sx={{ order: { xs: 1, md: 2 }, display: 'flex', justifyContent: 'center' }}>
+          <Box className="photo-wrap" {...spotlightHandlers(10)}>
+            <div className="photo-ring" />
+            <Box component="img" src={`${PUBLIC}/assets/profile.jpg`} alt="Sachindra Kr. Thakur" className="photo" />
+            {BADGES.map((b) => (
+              <span key={b.label} className="float-badge" style={{ top: b.top, left: b.left, right: b.right, animationDelay: b.delay }}>
+                {b.label}
+              </span>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+
+      <Box component="button" aria-label="Scroll down" className="scroll-cue"
+        onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
+        <KeyboardArrowDownIcon />
+      </Box>
     </Box>
   );
 };

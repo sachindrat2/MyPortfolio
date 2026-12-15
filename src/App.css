@@ -1,72 +1,43 @@
-
 .App {
+  position: relative;
   min-height: 100vh;
-  font-family: 'Inter', 'Poppins', 'Segoe UI', Arial, sans-serif;
   color: var(--text-primary);
-  transition: background-color 0.4s;
-  -webkit-font-smoothing: antialiased;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.App main,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem 3rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
+.dot-sep { opacity: 0.4; }
 
-
-/* Remove old header styles, use section backgrounds instead */
-
-
-/* Custom scrollbar for dark theme */
-::-webkit-scrollbar {
-  width: 8px;
-  background: transparent;
+.hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #0a0e18;
+  background: linear-gradient(90deg, var(--accent), #ffb547);
+  box-shadow: 0 10px 30px rgba(255, 213, 79, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary), var(--accent));
-  border-radius: 8px;
+.hire-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(255, 213, 79, 0.4);
 }
-
-/* Section fade-in animation */
-.App > * {
-  animation: fadeIn 1.2s;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Flat, Vrit-branded utility */
-
-::-webkit-scrollbar {
-  width: 8px;
-  background: var(--muted);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 8px;
-}
-
-.App > * {
-  animation: fadeIn 1.2s;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.hire-btn .status-dot { background: #166534; }

@@ -1,147 +1,119 @@
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
+import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
 import Drawer from '@mui/material/Drawer';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import { useState, useEffect, useRef } from 'react';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'My Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', id: 'about' },
+  { label: 'Services', id: 'services' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
 ];
 
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+const linkSx = (active) => ({
+  position: 'relative',
+  px: 2,
+  py: 1,
+  borderRadius: 999,
+  cursor: 'pointer',
+  fontSize: '0.95rem',
+  fontWeight: 500,
+  color: active ? '#0a0e18' : 'var(--text-secondary)',
+  background: active ? 'linear-gradient(90deg, var(--primary), var(--secondary))' : 'transparent',
+  transition: 'color 0.2s, background 0.25s',
+  border: 0,
+  font: 'inherit',
+  '&:hover': { color: active ? '#0a0e18' : 'var(--text-primary)' },
+});
+
 const Navbar = () => {
+  const [active, setActive] = useState('about');
+  const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [show, setShow] = useState(true);
-  const lastScroll = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const curr = window.scrollY;
-      if (curr < 10) {
-        setShow(true);
-      } else if (curr > lastScroll.current) {
-        setShow(false); // scrolling down
-      } else {
-        setShow(true); // scrolling up
-      }
-      lastScroll.current = curr;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      setProgress(max > 0 ? (h.scrollTop / max) * 100 : 0);
+      setScrolled(h.scrollTop > 20);
+
+      // Active = last section whose top has passed 40% of the viewport.
+      let current = navLinks[0].id;
+      navLinks.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+      });
+      setActive(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', position: 'fixed', top: 0, left: 0, zIndex: 1200, pointerEvents: 'none', transition: 'transform 0.35s cubic-bezier(.4,0,.2,1)', transform: show ? 'translateY(0)' : 'translateY(-120%)' }}>
-      <AppBar
-        position="static"
-        color="transparent"
-        elevation={0}
-        sx={{
-          width: { xs: '96%', sm: 'auto' },
-          mt: { xs: 2, sm: 3 },
-          borderRadius: 8,
-          background: 'rgba(35,39,58,0.92)',
-          border: '1.5px solid rgba(80,120,220,0.18)',
-          boxShadow: '0 8px 32px 0 rgba(0,0,0,0.18)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          pointerEvents: 'auto',
-          px: { xs: 1, sm: 3 },
-          py: 0.5,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          transition: 'box-shadow 0.2s, border 0.2s',
-        }}
-      >
-        <Toolbar sx={{ width: '100%', justifyContent: 'center', minHeight: 56 }}>
-          <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-            {navLinks.map((link) => (
-              <Button
-                key={link.label}
-                onClick={e => {
-                  e.preventDefault();
-                  const el = document.querySelector(link.href);
-                  if (el) {
-                    el.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-                sx={{
-                  mx: 1.5,
-                  borderRadius: 3,
-                  background: 'transparent',
-                  color: 'var(--text-primary)',
-                  fontWeight: 500,
-                  textTransform: 'none',
-                  fontSize: '1.05rem',
-                  px: 2,
-                  py: 1,
-                  letterSpacing: 0.5,
-                  boxShadow: 'none',
-                  transition: 'color 0.18s, background 0.18s',
-                  '&:hover': {
-                    color: 'var(--accent)',
-                    background: 'rgba(255,255,255,0.04)',
-                    transform: 'none',
-                  },
-                }}
-              >
-                {link.label}
-              </Button>
+    <>
+      <Box sx={{ position: 'fixed', top: 0, left: 0, height: 3, width: `${progress}%`, background: 'var(--gradient)', zIndex: 1300, transition: 'width 0.1s linear' }} />
+      <Box component="header" sx={{ position: 'fixed', top: { xs: 12, sm: 18 }, left: 0, right: 0, zIndex: 1200, display: 'flex', justifyContent: 'center', px: 2, pointerEvents: 'none' }}>
+        <Box
+          component="nav"
+          sx={{
+            pointerEvents: 'auto',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            p: 0.75,
+            pl: 2,
+            width: { xs: '100%', md: 'auto' },
+            justifyContent: 'space-between',
+            borderRadius: 999,
+            background: scrolled ? 'var(--glass-strong)' : 'var(--glass)',
+            border: '1px solid var(--border)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            boxShadow: scrolled ? '0 10px 30px rgba(0,0,0,0.35)' : 'none',
+            transition: 'background 0.3s, box-shadow 0.3s',
+          }}
+        >
+          <Box component="button" onClick={() => scrollTo('about')}
+            sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.15rem', mr: { md: 2 }, background: 'none', border: 0, cursor: 'pointer', p: 0 }}
+            className="gradient-text" aria-label="Back to top">
+            ST.
+          </Box>
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5 }}>
+            {navLinks.map((l) => (
+              <Box key={l.id} component="button" onClick={() => scrollTo(l.id)} sx={linkSx(active === l.id)} aria-current={active === l.id ? 'true' : undefined}>
+                {l.label}
+              </Box>
             ))}
           </Box>
-          <Box sx={{ display: { xs: 'flex', sm: 'none' }, alignItems: 'center', width: '100%', justifyContent: 'center' }}>
-            <IconButton edge="end" color="inherit" aria-label="menu" onClick={() => setDrawerOpen(true)} sx={{ borderRadius: 2, background: 'rgba(255,255,255,0.04)', color: 'var(--text-primary)' }}>
-              <MenuIcon />
-            </IconButton>
-          </Box>
-          <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)} PaperProps={{ sx: { bgcolor: 'rgba(35,39,58,0.96)', color: 'var(--text-primary)', borderLeft: '1.5px solid rgba(80,120,220,0.18)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' } }}>
-            <Box sx={{ width: 220 }} role="presentation">
-              <List>
-                {navLinks.map((link) => (
-                  <ListItem key={link.label} disablePadding>
-                    <ListItemButton
-                      component="a"
-                      href={link.href}
-                      onClick={e => {
-                        e.preventDefault();
-                        setDrawerOpen(false);
-                        const el = document.querySelector(link.href);
-                        if (el) {
-                          el.scrollIntoView({ behavior: 'smooth' });
-                        }
-                      }}
-                      sx={{
-                        color: 'var(--text-primary)',
-                        borderRadius: 2,
-                        mx: 1,
-                        my: 0.5,
-                        '&:hover': {
-                          color: 'var(--accent)',
-                          background: 'rgba(255,255,255,0.04)',
-                        },
-                      }}
-                    >
-                      <ListItemText primary={link.label} />
-                    </ListItemButton>
-                  </ListItem>
-                ))}
-              </List>
+          <IconButton onClick={() => setDrawerOpen(true)} aria-label="Open menu" sx={{ display: { md: 'none' }, color: 'var(--text-primary)' }}>
+            <MenuIcon />
+          </IconButton>
+        </Box>
+      </Box>
+
+      <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}
+        PaperProps={{ sx: { width: 260, bgcolor: 'var(--glass-strong)', backgroundImage: 'none', backdropFilter: 'blur(14px)', borderLeft: '1px solid var(--border)', p: 2 } }}>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
+          <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{ color: 'var(--text-primary)' }}><CloseIcon /></IconButton>
+        </Box>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          {navLinks.map((l) => (
+            <Box key={l.id} component="button" onClick={() => { setDrawerOpen(false); setTimeout(() => scrollTo(l.id), 150); }}
+              sx={{ ...linkSx(active === l.id), textAlign: 'left', fontSize: '1.1rem', py: 1.5 }}>
+              {l.label}
             </Box>
-          </Drawer>
-        </Toolbar>
-      </AppBar>
-    </Box>
+          ))}
+        </Box>
+      </Drawer>
+    </>
   );
 };
 

@@ -1,48 +1,83 @@
-
-import Typography from '@mui/material/Typography';
+import { useState } from 'react';
 import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
-import Grow from '@mui/material/Grow';
+import Typography from '@mui/material/Typography';
+import { useReveal, spotlightHandlers, SectionHeader, sectionSx } from './ui';
 
-const skills = [
-  { name: 'JavaScript', level: 90 },
-  { name: 'React', level: 85 },
-  { name: 'CSS', level: 80 },
-  { name: 'Node.js', level: 75 },
-  { name: 'UI/UX Design', level: 70 },
+// Edit freely: these are the tools shown in the Skills section.
+const SKILLS = [
+  { name: 'Kotlin', group: 'Mobile', color: '#A97BFF' },
+  { name: 'Jetpack Compose', group: 'Mobile', color: '#4285F4' },
+  { name: 'Kotlin Multiplatform', group: 'Mobile', color: '#7F52FF' },
+  { name: 'Compose Multiplatform', group: 'Mobile', color: '#6ea8ff' },
+  { name: 'Android Native', group: 'Mobile', color: '#3DDC84' },
+  { name: 'Flutter', group: 'Mobile', color: '#02569B' },
+  { name: 'Dart', group: 'Mobile', color: '#00B4AB' },
+  { name: 'Java', group: 'Mobile', color: '#b07219' },
+  { name: 'React', group: 'Web', color: '#61DAFB' },
+  { name: 'JavaScript', group: 'Web', color: '#f1e05a' },
+  { name: 'HTML & CSS', group: 'Web', color: '#e34c26' },
+  { name: 'Material UI', group: 'Web', color: '#007FFF' },
+  { name: 'REST APIs', group: 'Backend & Cloud', color: '#ffd54f' },
+  { name: 'Firebase', group: 'Backend & Cloud', color: '#FFCA28' },
+  { name: 'Cloud services', group: 'Backend & Cloud', color: '#4fc3f7' },
+  { name: 'AI integration', group: 'Backend & Cloud', color: '#a78bfa' },
+  { name: 'Git & GitHub', group: 'Tools', color: '#F05032' },
+  { name: 'Android Studio', group: 'Tools', color: '#3DDC84' },
+  { name: 'Figma', group: 'Tools', color: '#F24E1E' },
+  { name: 'CI/CD', group: 'Tools', color: '#9aa8c7' },
 ];
 
-const Skills = () => (
-  <Box sx={{ position: 'relative', py: 8, px: 2, minHeight: '40vh', zIndex: 2 }} id="skills">
-    <Typography variant="h3" align="center" sx={{ color: '#00bcd4', fontWeight: 'bold', mb: 6, letterSpacing: 2 }}>
-      Skills
-    </Typography>
-  <Box sx={{ maxWidth: 600, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      {skills.map((skill, idx) => (
-        <Grow in={true} timeout={600 + idx * 300} key={idx}>
-          <Box sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 2,
-            bgcolor: 'rgba(35,39,58,0.82)',
-            borderRadius: 3,
-            p: 2,
-            boxShadow: '0 8px 32px 0 rgba(0,0,0,0.18)',
-            border: '1.5px solid rgba(80,120,220,0.18)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            transition: 'box-shadow 0.2s, border 0.2s',
-          }}>
-            <Typography sx={{ flex: 1, color: '#00bcd4', fontWeight: 600 }}>{skill.name}</Typography>
-            <Box sx={{ flex: 3, mx: 2 }}>
-              <LinearProgress variant="determinate" value={skill.level} sx={{ height: 12, borderRadius: 2, bgcolor: '#23263a', '& .MuiLinearProgress-bar': { bgcolor: 'linear-gradient(90deg, #00bcd4 0%, #2196f3 100%)' } }} />
-            </Box>
-            <Typography sx={{ color: '#cfd8dc', fontWeight: 500 }}>{skill.level}%</Typography>
+const GROUPS = ['All', ...Array.from(new Set(SKILLS.map((s) => s.group)))];
+
+const Skills = () => {
+  const ref = useReveal();
+  const [group, setGroup] = useState('All');
+
+  return (
+    <Box id="skills" component="section" ref={ref} sx={sectionSx}>
+      <Box sx={{ maxWidth: 1000, mx: 'auto' }}>
+        <SectionHeader eyebrow="Toolbox" title="Skills & Tech" subtitle="The languages, frameworks, and tools I reach for every day." />
+
+        {/* Segmented filter */}
+        <Box className="reveal" sx={{ display: 'flex', justifyContent: 'center', mb: 5 }}>
+          <Box role="tablist" sx={{ display: 'inline-flex', flexWrap: 'wrap', justifyContent: 'center', gap: 0.5, p: 0.6, borderRadius: 999, background: 'var(--glass)', border: '1px solid var(--border)' }}>
+            {GROUPS.map((g) => (
+              <Box key={g} component="button" role="tab" aria-selected={group === g} onClick={() => setGroup(g)}
+                sx={{
+                  border: 0, font: 'inherit', cursor: 'pointer', px: 2.2, py: 0.9, borderRadius: 999, fontSize: '0.92rem', fontWeight: 500,
+                  color: group === g ? '#0a0e18' : 'var(--text-secondary)',
+                  background: group === g ? 'linear-gradient(90deg, var(--primary), var(--secondary))' : 'transparent',
+                  transition: 'all 0.25s',
+                  '&:hover': { color: group === g ? '#0a0e18' : 'var(--text-primary)' },
+                }}>
+                {g}
+              </Box>
+            ))}
           </Box>
-        </Grow>
-      ))}
+        </Box>
+
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)', md: 'repeat(4, 1fr)' }, gap: 2 }}>
+          {SKILLS.map((s, i) => {
+            const on = group === 'All' || s.group === group;
+            return (
+              <Box key={s.name} className="spot-card reveal" style={{ '--delay': `${(i % 8) * 50}ms` }} {...spotlightHandlers(8)}
+                sx={{
+                  p: 2.2, display: 'flex', alignItems: 'center', gap: 1.5,
+                  opacity: on ? 1 : 0.18, filter: on ? 'none' : 'grayscale(1)', transition: 'opacity 0.35s, filter 0.35s, transform 0.25s, border-color 0.25s',
+                  '&:hover .skill-dot': { boxShadow: `0 0 18px ${s.color}` },
+                }}>
+                <Box className="skill-dot" sx={{ width: 12, height: 12, borderRadius: '50%', flexShrink: 0, background: s.color, transition: 'box-shadow 0.3s' }} />
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: '0.98rem', lineHeight: 1.3 }}>{s.name}</Typography>
+                  <Typography sx={{ color: 'var(--text-secondary)', fontSize: '0.76rem' }}>{s.group}</Typography>
+                </Box>
+              </Box>
+            );
+          })}
+        </Box>
+      </Box>
     </Box>
-  </Box>
-);
+  );
+};
 
 export default Skills;

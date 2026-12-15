@@ -1,100 +1,123 @@
+/* Projects: live GitHub repo grid */
 
-.projects {
-  background: var(--bg-default);
-  color: var(--text-primary);
-  padding: 4rem 2rem;
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
-.projects-title {
-  font-size: 2.2rem;
-  text-align: center;
-  margin-bottom: 2.5rem;
-  color: var(--primary);
-  letter-spacing: 2px;
-  animation: fadeInDown 1s;
-}
-
-.projects-list {
+.repo-card {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-}
-
-.project-card {
-  background: var(--bg-paper);
-  border-radius: 18px;
-  box-shadow: 0 2px 8px var(--primary);
-  overflow: hidden;
-  width: 320px;
-  transition: transform 0.28s, box-shadow 0.28s;
-  animation: fadeInUp 0.9s;
-  border: 1.5px solid var(--border);
-}
-.project-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 8px 32px var(--secondary);
-  border-color: var(--primary);
-}
-
-.project-image-wrapper {
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-}
-
-.project-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s;
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.08) rotate(-2deg);
-}
-
-.project-content {
+  flex-direction: column;
   padding: 1.5rem;
+  min-height: 220px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(.22, 1, .36, 1), box-shadow 0.25s, border-color 0.25s;
+  animation: repoIn 0.5s both;
+  outline: none;
 }
 
-.project-content h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.18rem;
-  color: var(--primary);
-  letter-spacing: 0.5px;
+/* Spotlight that follows the cursor (position set from JS) */
+.repo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(70, 143, 215, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
 }
-.project-content p {
-  font-size: 1rem;
-  margin-bottom: 1rem;
+
+.repo-card:hover,
+.repo-card:focus-visible {
+  border-color: var(--primary) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(70, 143, 215, 0.25);
+}
+
+.repo-card:hover::before,
+.repo-card:focus-visible::before {
+  opacity: 1;
+}
+
+.repo-card > * {
+  position: relative;
+}
+
+@keyframes repoIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-card { animation: none; transition: none; }
+}
+
+.lang-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lang-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-bar span {
+  height: 100%;
+  animation: growBar 0.9s cubic-bezier(.22, 1, .36, 1) both;
+  transform-origin: left;
+}
+
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* README rendered by GitHub */
+.readme {
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+
+.readme h1, .readme h2, .readme h3 {
+  color: var(--primary);
+  margin: 1.4em 0 0.5em;
+  line-height: 1.3;
+}
+
+.readme h1:first-child, .readme h2:first-child { margin-top: 0; }
+.readme h1, .readme h2 { border-bottom: 1px solid rgba(80, 120, 220, 0.18); padding-bottom: 0.3em; }
+.readme a { color: var(--accent); }
+.readme img { max-width: 100%; height: auto; border-radius: 6px; }
+.readme code {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.readme pre {
+  background: #151927;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.readme pre code { background: none; padding: 0; }
+.readme blockquote {
+  margin: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--secondary);
   color: var(--text-secondary);
 }
-
-.project-link {
-  display: inline-block;
-  padding: 0.5rem 1.2rem;
-  background: var(--primary);
-  color: var(--text-primary);
-  border-radius: 20px;
-  text-decoration: none;
-  font-weight: 700;
-  transition: box-shadow 0.16s, background 0.16s;
-  box-shadow: 0 2px 8px var(--secondary);
-  border: 1.5px solid var(--primary);
-}
-.project-link:hover {
-  background: var(--accent);
-  color: var(--text-primary);
-  box-shadow: 0 4px 16px var(--secondary);
-  border-color: var(--accent);
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.readme table { border-collapse: collapse; display: block; overflow-x: auto; }
+.readme th, .readme td { border: 1px solid rgba(80, 120, 220, 0.25); padding: 0.4em 0.8em; }
+.readme .anchor, .readme .octicon { display: none; }
