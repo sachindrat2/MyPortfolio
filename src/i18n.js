@@ -23,7 +23,7 @@ const en = {
     pre: "Hi, I'm ",
     post: '',
     position: 'Software Engineer',
-    roles: ['Android Engineer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'],
+    roles: ['Android Engineer', 'OutSystems Developer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'],
     intro: 'I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web, I turn ideas into beautiful, scalable products using Kotlin, Compose, and cross-platform tech.',
     more: 'I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps. My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code, and collaborating with teams to launch products that stand out.',
     showMore: 'More about me', showLess: 'Show less',
@@ -34,6 +34,8 @@ const en = {
     subtitle: 'From idea to shipped product, across mobile, web, and cloud.',
     items: [
       { title: 'Mobile App Development', description: 'Cross-platform and native mobile apps using Kotlin, Jetpack Compose, and Flutter. Scalable, performant, and beautiful.' },
+      { title: 'Enterprise Software', description: 'Business-critical enterprise systems built with OutSystems low-code development: secure, scalable, and integrated with existing company systems.' },
+      { title: 'Handheld Terminal Apps', description: 'Android applications for industrial handheld terminals, with barcode scanning, offline-first data, and real-time sync to back-office systems for on-site operations.' },
       { title: 'Web Development', description: 'Modern, responsive web applications with React, MUI, and best-in-class UI/UX.' },
       { title: 'AI Agents & Cloud', description: 'Building apps with AI agents like Claude Code, Codex, and Gemini, backed by REST APIs and shipped on Docker, AWS, and Azure.' },
       { title: 'UI/UX Design', description: 'Clean, user-centric design with a focus on accessibility, performance, and security.' },
@@ -42,7 +44,7 @@ const en = {
   skills: {
     eyebrow: 'Toolbox', title: 'Skills & Tech',
     subtitle: 'The languages, frameworks, and tools I reach for every day.',
-    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', AI: 'AI & Agents', Backend: 'Cloud & DevOps', Tools: 'Tools' },
+    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', Enterprise: 'Enterprise', AI: 'AI & Agents', Backend: 'Cloud & DevOps', Tools: 'Tools' },
   },
   projects: {
     eyebrow: 'Open source', title: 'Projects',
@@ -87,7 +89,7 @@ const ja = {
     pre: 'こんにちは、',
     post: 'です。',
     position: 'ソフトウェアエンジニア',
-    roles: ['Androidエンジニア', 'Kotlin Multiplatform開発者', 'Flutter開発者', 'フルスタック開発者'],
+    roles: ['Androidエンジニア', 'OutSystems開発者', 'Kotlin Multiplatform開発者', 'Flutter開発者', 'フルスタック開発者'],
     intro: 'デザイン、コード、AIを融合させたシームレスなデジタル体験をつくっています。モバイルアプリからフルスタックWebまで、Kotlin・Compose・クロスプラットフォーム技術を駆使して、アイデアを美しくスケーラブルなプロダクトへと形にします。',
     more: 'モダンなUI/UX、クラウドネイティブなソリューション、AIの統合を得意とし、スマートでユーザー中心のアプリを提供しています。Kotlin Multiplatform、Flutter、クラウドAPIなど幅広い技術を扱い、高速なプロトタイピング、クリーンなコード、チームとの協働を通じて、際立つプロダクトのリリースに取り組んでいます。',
     showMore: '詳しく見る', showLess: '閉じる',
@@ -98,6 +100,8 @@ const ja = {
     subtitle: 'アイデアからリリースまで、モバイル・Web・クラウドを横断してサポートします。',
     items: [
       { title: 'モバイルアプリ開発', description: 'Kotlin、Jetpack Compose、Flutterを用いたクロスプラットフォーム／ネイティブアプリ開発。スケーラブルで高性能、そして美しいアプリを届けます。' },
+      { title: 'エンタープライズソフトウェア', description: 'OutSystemsによるローコード開発で、ミッションクリティカルな業務システムを構築。セキュアでスケーラブル、既存の社内システムとの連携にも対応します。' },
+      { title: 'ハンディターミナルアプリ', description: '業務用ハンディターミナル向けのAndroidアプリ開発。バーコード読み取り、オフライン対応、基幹システムとのリアルタイム同期で現場業務を効率化します。' },
       { title: 'Web開発', description: 'React・MUIを用いた、モダンでレスポンシブなWebアプリケーション。優れたUI/UXを追求します。' },
       { title: 'AIエージェント・クラウド', description: 'Claude Code、Codex、GeminiなどのAIエージェントを活用したアプリ開発。REST APIと連携し、Docker・AWS・Azure上にデプロイします。' },
       { title: 'UI/UXデザイン', description: 'アクセシビリティ、パフォーマンス、セキュリティを重視した、クリーンでユーザー中心のデザイン。' },
@@ -106,7 +110,7 @@ const ja = {
   skills: {
     eyebrow: 'ツールボックス', title: 'スキル・技術',
     subtitle: '日々の開発で使っている言語、フレームワーク、ツールです。',
-    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', AI: 'AI・エージェント', Backend: 'クラウド・DevOps', Tools: 'ツール' },
+    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', Enterprise: 'エンタープライズ', AI: 'AI・エージェント', Backend: 'クラウド・DevOps', Tools: 'ツール' },
   },
   projects: {
     eyebrow: 'オープンソース', title: 'プロジェクト',
@@ -151,7 +155,7 @@ const ne = {
     pre: 'नमस्ते, म ',
     post: ' हुँ',
     position: 'सफ्टवेयर इन्जिनियर',
-    roles: ['एन्ड्रोइड इन्जिनियर', 'Kotlin Multiplatform डेभलपर', 'Flutter डेभलपर', 'फुल-स्ट्याक डेभलपर'],
+    roles: ['एन्ड्रोइड इन्जिनियर', 'OutSystems डेभलपर', 'Kotlin Multiplatform डेभलपर', 'Flutter डेभलपर', 'फुल-स्ट्याक डेभलपर'],
     intro: 'म डिजाइन, कोड र AI लाई जोडेर सहज डिजिटल अनुभवहरू निर्माण गर्छु। मोबाइल एपदेखि फुल-स्ट्याक वेबसम्म, Kotlin, Compose र क्रस-प्लेटफर्म प्रविधि प्रयोग गरेर विचारहरूलाई सुन्दर र स्केलेबल उत्पादनमा बदल्छु।',
     more: 'आधुनिक UI/UX, क्लाउड-नेटिभ समाधान, र AI एकीकरणमार्फत स्मार्ट तथा प्रयोगकर्ता-केन्द्रित एपहरू बनाउनु मेरो विशेषता हो। Kotlin Multiplatform, Flutter र क्लाउड API मेरा मुख्य औजार हुन्। छिटो प्रोटोटाइपिङ, सफा कोड, र टिमसँगको सहकार्यमार्फत फरक देखिने उत्पादनहरू सार्वजनिक गर्न मलाई रमाइलो लाग्छ।',
     showMore: 'मेरो बारेमा थप', showLess: 'कम देखाउनुहोस्',
@@ -162,6 +166,8 @@ const ne = {
     subtitle: 'विचारदेखि तयार उत्पादनसम्म, मोबाइल, वेब र क्लाउडमा।',
     items: [
       { title: 'मोबाइल एप विकास', description: 'Kotlin, Jetpack Compose र Flutter प्रयोग गरी क्रस-प्लेटफर्म तथा नेटिभ मोबाइल एपहरू। स्केलेबल, छिटो र सुन्दर।' },
+      { title: 'इन्टरप्राइज सफ्टवेयर', description: 'OutSystems लो-कोड विकासमार्फत व्यवसायका लागि महत्त्वपूर्ण इन्टरप्राइज प्रणालीहरू: सुरक्षित, स्केलेबल र कम्पनीका विद्यमान प्रणालीसँग जोडिएका।' },
+      { title: 'ह्यान्डहेल्ड टर्मिनल एप', description: 'औद्योगिक ह्यान्डहेल्ड टर्मिनलका लागि एन्ड्रोइड एपहरू: बारकोड स्क्यानिङ, अफलाइन डाटा, र मुख्य प्रणालीसँग तुरुन्तै सिंक, फिल्डको कामलाई छिटो बनाउन।' },
       { title: 'वेब विकास', description: 'React र MUI प्रयोग गरी उत्कृष्ट UI/UX सहितका आधुनिक, रेस्पोन्सिभ वेब एप्लिकेसनहरू।' },
       { title: 'AI एजेन्ट र क्लाउड', description: 'Claude Code, Codex र Gemini जस्ता AI एजेन्टहरूसँग एप निर्माण, REST API सँग जोडिएको र Docker, AWS तथा Azure मा सञ्चालित।' },
       { title: 'UI/UX डिजाइन', description: 'पहुँचयोग्यता, कार्यसम्पादन र सुरक्षामा केन्द्रित, सफा र प्रयोगकर्ता-केन्द्रित डिजाइन।' },
@@ -170,7 +176,7 @@ const ne = {
   skills: {
     eyebrow: 'औजारहरू', title: 'सीप र प्रविधि',
     subtitle: 'म दैनिक रूपमा प्रयोग गर्ने भाषा, फ्रेमवर्क र औजारहरू।',
-    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', AI: 'AI र एजेन्ट', Backend: 'क्लाउड र DevOps', Tools: 'औजार' },
+    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', Enterprise: 'इन्टरप्राइज', AI: 'AI र एजेन्ट', Backend: 'क्लाउड र DevOps', Tools: 'औजार' },
   },
   projects: {
     eyebrow: 'ओपन सोर्स', title: 'परियोजनाहरू',

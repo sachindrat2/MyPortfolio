@@ -4,6 +4,8 @@ import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import LanguageIcon from '@mui/icons-material/Language';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import BrushIcon from '@mui/icons-material/Brush';
+import ApartmentIcon from '@mui/icons-material/Apartment';
+import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
 import { useI18n } from '../i18n';
 import { useReveal, spotlightHandlers, SectionHeader, sectionSx } from './ui';
 
@@ -11,6 +13,14 @@ const services = [
   {
     icon: <PhoneAndroidIcon />,
     tags: ['Android', 'iOS', 'KMP', 'Flutter'],
+  },
+  {
+    icon: <ApartmentIcon />,
+    tags: ['OutSystems', 'Low-code', 'Integrations'],
+  },
+  {
+    icon: <QrCodeScannerIcon />,
+    tags: ['Android', 'Barcode', 'Offline-first'],
   },
   {
     icon: <LanguageIcon />,
@@ -33,7 +43,7 @@ const Services = () => {
     <Box id="services" component="section" ref={ref} sx={sectionSx}>
       <Box sx={{ maxWidth: 1150, mx: 'auto' }}>
         <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' }, gap: 3 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: 3 }}>
           {services.map((s, i) => (
             <Box key={i} className="spot-card reveal" style={{ '--delay': `${i * 90}ms` }} {...spotlightHandlers(6)}
               sx={{ p: 3.5, display: 'flex', flexDirection: 'column', '&:hover .svc-icon': { transform: 'rotate(-8deg) scale(1.1)' } }}>

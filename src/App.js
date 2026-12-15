@@ -15,7 +15,7 @@ import { LanguageProvider, useI18n } from './i18n';
 import { ThemeModeProvider } from './theme';
 import { Preloader, CustomCursor, Marquee, burst } from './components/fx';
 
-const TECH = ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Flutter', 'Dart', 'Android', 'Compose Multiplatform', 'React', 'Claude Code', 'Codex', 'Gemini', 'Docker', 'AWS', 'Azure', 'Firebase', 'REST APIs'];
+const TECH = ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Flutter', 'Dart', 'Android', 'Compose Multiplatform', 'OutSystems', 'Handheld Terminals', 'React', 'Claude Code', 'Codex', 'Gemini', 'Docker', 'AWS', 'Azure', 'Firebase', 'REST APIs'];
 
 function Shell() {
   const { t } = useI18n();
