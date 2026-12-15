@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import LanguageIcon from '@mui/icons-material/Language';
-import CloudSyncIcon from '@mui/icons-material/CloudSync';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import BrushIcon from '@mui/icons-material/Brush';
 import { useI18n } from '../i18n';
 import { useReveal, spotlightHandlers, SectionHeader, sectionSx } from './ui';
@@ -17,8 +17,8 @@ const services = [
     tags: ['React', 'MUI', 'Responsive'],
   },
   {
-    icon: <CloudSyncIcon />,
-    tags: ['REST', 'Cloud', 'AI'],
+    icon: <AutoAwesomeIcon />,
+    tags: ['Claude Code', 'Codex', 'Gemini', 'Docker', 'AWS', 'Azure'],
   },
   {
     icon: <BrushIcon />,

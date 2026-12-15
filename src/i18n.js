@@ -35,14 +35,14 @@ const en = {
     items: [
       { title: 'Mobile App Development', description: 'Cross-platform and native mobile apps using Kotlin, Jetpack Compose, and Flutter. Scalable, performant, and beautiful.' },
       { title: 'Web Development', description: 'Modern, responsive web applications with React, MUI, and best-in-class UI/UX.' },
-      { title: 'API & Cloud Integration', description: 'Seamless integration of REST APIs, cloud services, and AI agents for intelligent, connected solutions.' },
+      { title: 'AI Agents & Cloud', description: 'Building apps with AI agents like Claude Code, Codex, and Gemini, backed by REST APIs and shipped on Docker, AWS, and Azure.' },
       { title: 'UI/UX Design', description: 'Clean, user-centric design with a focus on accessibility, performance, and security.' },
     ],
   },
   skills: {
     eyebrow: 'Toolbox', title: 'Skills & Tech',
     subtitle: 'The languages, frameworks, and tools I reach for every day.',
-    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', Backend: 'Backend & Cloud', Tools: 'Tools' },
+    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', AI: 'AI & Agents', Backend: 'Cloud & DevOps', Tools: 'Tools' },
   },
   projects: {
     eyebrow: 'Open source', title: 'Projects',
@@ -99,14 +99,14 @@ const ja = {
     items: [
       { title: 'モバイルアプリ開発', description: 'Kotlin、Jetpack Compose、Flutterを用いたクロスプラットフォーム／ネイティブアプリ開発。スケーラブルで高性能、そして美しいアプリを届けます。' },
       { title: 'Web開発', description: 'React・MUIを用いた、モダンでレスポンシブなWebアプリケーション。優れたUI/UXを追求します。' },
-      { title: 'API・クラウド連携', description: 'REST API、クラウドサービス、AIエージェントをシームレスに統合し、インテリジェントでつながるソリューションを実現します。' },
+      { title: 'AIエージェント・クラウド', description: 'Claude Code、Codex、GeminiなどのAIエージェントを活用したアプリ開発。REST APIと連携し、Docker・AWS・Azure上にデプロイします。' },
       { title: 'UI/UXデザイン', description: 'アクセシビリティ、パフォーマンス、セキュリティを重視した、クリーンでユーザー中心のデザイン。' },
     ],
   },
   skills: {
     eyebrow: 'ツールボックス', title: 'スキル・技術',
     subtitle: '日々の開発で使っている言語、フレームワーク、ツールです。',
-    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', Backend: 'バックエンド・クラウド', Tools: 'ツール' },
+    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', AI: 'AI・エージェント', Backend: 'クラウド・DevOps', Tools: 'ツール' },
   },
   projects: {
     eyebrow: 'オープンソース', title: 'プロジェクト',
@@ -163,14 +163,14 @@ const ne = {
     items: [
       { title: 'मोबाइल एप विकास', description: 'Kotlin, Jetpack Compose र Flutter प्रयोग गरी क्रस-प्लेटफर्म तथा नेटिभ मोबाइल एपहरू। स्केलेबल, छिटो र सुन्दर।' },
       { title: 'वेब विकास', description: 'React र MUI प्रयोग गरी उत्कृष्ट UI/UX सहितका आधुनिक, रेस्पोन्सिभ वेब एप्लिकेसनहरू।' },
-      { title: 'API र क्लाउड एकीकरण', description: 'बौद्धिक र जोडिएका समाधानहरूका लागि REST API, क्लाउड सेवा र AI एजेन्टहरूको सहज एकीकरण।' },
+      { title: 'AI एजेन्ट र क्लाउड', description: 'Claude Code, Codex र Gemini जस्ता AI एजेन्टहरूसँग एप निर्माण, REST API सँग जोडिएको र Docker, AWS तथा Azure मा सञ्चालित।' },
       { title: 'UI/UX डिजाइन', description: 'पहुँचयोग्यता, कार्यसम्पादन र सुरक्षामा केन्द्रित, सफा र प्रयोगकर्ता-केन्द्रित डिजाइन।' },
     ],
   },
   skills: {
     eyebrow: 'औजारहरू', title: 'सीप र प्रविधि',
     subtitle: 'म दैनिक रूपमा प्रयोग गर्ने भाषा, फ्रेमवर्क र औजारहरू।',
-    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', Backend: 'ब्याकएन्ड र क्लाउड', Tools: 'औजार' },
+    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', AI: 'AI र एजेन्ट', Backend: 'क्लाउड र DevOps', Tools: 'औजार' },
   },
   projects: {
     eyebrow: 'ओपन सोर्स', title: 'परियोजनाहरू',
