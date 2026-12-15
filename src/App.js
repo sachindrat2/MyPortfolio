@@ -14,6 +14,9 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import { LanguageProvider, useI18n } from './i18n';
+import { Preloader, CustomCursor, Marquee, burst } from './components/fx';
+
+const TECH = ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Flutter', 'Dart', 'Android', 'Compose Multiplatform', 'React', 'Firebase', 'REST APIs', 'Material UI', 'Figma'];
 
 const theme = createTheme({
   palette: {
@@ -43,10 +46,14 @@ function Shell() {
 
   return (
       <div className="App">
+        <Preloader />
+        <CustomCursor />
         <AnimatedBackground />
         <Navbar />
         <main>
           <About />
+          <Marquee items={TECH} />
+          <Marquee items={[...TECH].reverse()} reverse speed={46} />
           <Services />
           <Skills />
           <Projects />
@@ -67,7 +74,7 @@ function Shell() {
               <KeyboardArrowUpIcon />
             </Fab>
           </Zoom>
-          <a href="mailto:sachindrathakur570@gmail.com" className="hire-btn">
+          <a href="mailto:sachindrathakur570@gmail.com" className="hire-btn" onClick={(e) => burst(e.clientX, e.clientY)}>
             <span className="status-dot" /> {t.footer.hire}
           </a>
         </Box>

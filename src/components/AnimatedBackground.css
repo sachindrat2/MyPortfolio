@@ -7,6 +7,8 @@
   pointer-events: none;
 }
 
+.blob-layer { position: absolute; inset: -20% 0; will-change: transform; }
+
 .blob {
   position: absolute;
   border-radius: 50%;

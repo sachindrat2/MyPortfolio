@@ -12,6 +12,7 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import SendIcon from '@mui/icons-material/Send';
 import { useI18n } from '../i18n';
+import { burst } from './fx';
 import { useReveal, spotlightHandlers, SectionHeader, sectionSx } from './ui';
 
 const EMAIL = 'sachindrathakur570@gmail.com';
@@ -41,15 +42,19 @@ const Contact = () => {
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const burstFrom = (el) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); };
+
   const submit = (e) => {
     e.preventDefault();
+    burstFrom(e.nativeEvent.submitter || e.currentTarget);
     const subject = encodeURIComponent(t.contact.subject(form.name));
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setToast(t.contact.opening);
   };
 
-  const copyEmail = async () => {
+  const copyEmail = async (e) => {
+    burstFrom(e.currentTarget);
     try { await navigator.clipboard.writeText(EMAIL); setToast(t.contact.copied); } catch { setToast(EMAIL); }
   };
 

@@ -49,7 +49,7 @@ export function SectionHeader({ eyebrow, title, subtitle }) {
   return (
     <Box className="reveal" sx={{ textAlign: 'center', mb: { xs: 5, md: 7 } }}>
       <Typography sx={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: 3, textTransform: 'uppercase', fontSize: '0.8rem', mb: 1.5 }}>
-        {eyebrow}
+        <span className="eyebrow-line eyebrow-line--left" />{eyebrow}<span className="eyebrow-line eyebrow-line--right" />
       </Typography>
       <Typography component="h2" sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: { xs: '2.2rem', md: '3rem' }, lineHeight: 1.1, color: 'var(--text-primary)' }}>
         {title}

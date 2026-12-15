@@ -25,6 +25,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import { useReveal, SectionHeader, sectionSx } from './ui';
 import { useI18n } from '../i18n';
+import { CountUp } from './fx';
 import './Projects.css';
 
 /* ------------------------------------------------------------------ */
@@ -141,7 +142,7 @@ function StatsStrip({ repos }) {
         {stats.map((s) => (
           <Box key={s.label} sx={{ textAlign: 'center' }}>
             <Typography sx={{ fontSize: { xs: '1.8rem', md: '2.2rem' }, fontWeight: 800, color: 'var(--accent)', lineHeight: 1.1 }}>
-              {s.value}
+              <CountUp value={s.value} />
             </Typography>
             <Typography sx={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{s.label}</Typography>
           </Box>

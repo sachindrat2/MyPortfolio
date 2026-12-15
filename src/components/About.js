@@ -12,6 +12,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useReveal, spotlightHandlers } from './ui';
 import { useI18n } from '../i18n';
+import { ParticleField, SplitText, magnetic } from './fx';
 import './About.css';
 
 const PUBLIC = process.env.PUBLIC_URL || '';
@@ -58,17 +59,22 @@ const About = () => {
   return (
     <Box id="about" ref={ref} component="section"
       sx={{ position: 'relative', zIndex: 2, minHeight: '100vh', display: 'flex', alignItems: 'center', px: { xs: 2, sm: 4 }, pt: { xs: 14, md: 10 }, pb: 8 }}>
-      <Box sx={{ maxWidth: 1150, mx: 'auto', width: '100%', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.25fr 1fr' }, gap: { xs: 8, md: 6 }, alignItems: 'center' }}>
+      <ParticleField />
+      <Box sx={{ position: 'relative', zIndex: 1, maxWidth: 1150, mx: 'auto', width: '100%', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.25fr 1fr' }, gap: { xs: 8, md: 6 }, alignItems: 'center' }}>
         {/* Text */}
         <Box sx={{ textAlign: { xs: 'center', md: 'left' }, order: { xs: 2, md: 1 } }}>
           <Box className="reveal status-pill" sx={{ mx: { xs: 'auto', md: 0 } }}>
             <span className="status-dot" /> {t.hero.status}
           </Box>
 
-          <Typography component="h1" className="reveal" style={{ '--delay': '80ms' }}
+          <Typography component="h1"
             sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: { xs: '2.6rem', sm: '3.4rem', md: '4.2rem' }, lineHeight: 1.05, mt: 3, mb: 2 }}>
-            {t.hero.pre}<span className="gradient-text">Sachindra</span>
-            <br />Kr. Thakur{t.hero.post}
+            {/* key={lang text} replays the letter animation when the language changes */}
+            <SplitText key={t.hero.pre} text={t.hero.pre} delay={100} />
+            <SplitText text="Sachindra" className="gradient-text" delay={100 + t.hero.pre.length * 45} />
+            <br />
+            <SplitText text="Kr. Thakur" delay={500 + t.hero.pre.length * 45} />
+            <SplitText key={t.hero.post} text={t.hero.post} delay={950 + t.hero.pre.length * 45} />
           </Typography>
 
           <Typography className="reveal" style={{ '--delay': '160ms' }}
@@ -93,10 +99,10 @@ const About = () => {
           <Box className="reveal" style={{ '--delay': '320ms' }}
             sx={{ display: 'flex', gap: 2, mt: 4, flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}>
             <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-primary">
+              className="btn-primary magnetic" {...magnetic(0.25)}>
               {t.hero.viewWork}
             </Button>
-            <Button variant="outlined" startIcon={<DownloadIcon />} href={`${PUBLIC}/cv.pdf`} download className="btn-ghost">
+            <Button variant="outlined" startIcon={<DownloadIcon />} href={`${PUBLIC}/cv.pdf`} download className="btn-ghost magnetic" {...magnetic(0.25)}>
               {t.hero.cv}
             </Button>
           </Box>
@@ -105,7 +111,7 @@ const About = () => {
             sx={{ display: 'flex', gap: 1.5, mt: 4, justifyContent: { xs: 'center', md: 'flex-start' } }}>
             {SOCIALS.map((s) => (
               <Tooltip key={s.label} title={s.label === 'Email' ? t.contact.email : s.label}>
-                <IconButton component="a" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn">
+                <IconButton component="a" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn magnetic" {...magnetic(0.4)}>
                   {s.icon}
                 </IconButton>
               </Tooltip>
