@@ -1,0 +1,255 @@
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+
+/*
+ * Lightweight i18n: one dictionary per language, a context, and a hook.
+ * To change any wording, edit the strings below. Keep the same keys in every language.
+ */
+
+export const LANGUAGES = [
+  { code: 'en', label: 'English', short: 'EN', locale: 'en' },
+  { code: 'ja', label: '日本語', short: '日本語', locale: 'ja' },
+  { code: 'ne', label: 'नेपाली', short: 'नेपाली', locale: 'ne-NP' },
+];
+
+const en = {
+  meta: { title: 'Sachindra Kr. Thakur · Mobile & Cross-platform Engineer' },
+  nav: {
+    home: 'Home', services: 'Services', skills: 'Skills', projects: 'Projects', contact: 'Contact',
+    openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', backToTop: 'Back to top',
+  },
+  hero: {
+    status: 'Available for new projects',
+    pre: "Hi, I'm ",
+    post: '',
+    roles: ['Android Engineer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'],
+    intro: 'I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web, I turn ideas into beautiful, scalable products using Kotlin, Compose, and cross-platform tech.',
+    more: 'I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps. My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code, and collaborating with teams to launch products that stand out.',
+    showMore: 'More about me', showLess: 'Show less',
+    viewWork: 'View my work', cv: 'Download CV', scroll: 'Scroll down',
+  },
+  services: {
+    eyebrow: 'What I do', title: 'Services',
+    subtitle: 'From idea to shipped product, across mobile, web, and cloud.',
+    items: [
+      { title: 'Mobile App Development', description: 'Cross-platform and native mobile apps using Kotlin, Jetpack Compose, and Flutter. Scalable, performant, and beautiful.' },
+      { title: 'Web Development', description: 'Modern, responsive web applications with React, MUI, and best-in-class UI/UX.' },
+      { title: 'API & Cloud Integration', description: 'Seamless integration of REST APIs, cloud services, and AI agents for intelligent, connected solutions.' },
+      { title: 'UI/UX Design', description: 'Clean, user-centric design with a focus on accessibility, performance, and security.' },
+    ],
+  },
+  skills: {
+    eyebrow: 'Toolbox', title: 'Skills & Tech',
+    subtitle: 'The languages, frameworks, and tools I reach for every day.',
+    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', Backend: 'Backend & Cloud', Tools: 'Tools' },
+  },
+  projects: {
+    eyebrow: 'Open source', title: 'Projects',
+    subtitlePre: 'Pulled live from ', subtitlePost: '. Click any card to read its README.',
+    stats: { repos: 'Public repos', stars: 'Stars earned', forks: 'Forks', languages: 'Languages' },
+    search: 'Search projects, topics…',
+    sort: { featured: 'Featured first', updated: 'Recently updated', stars: 'Most stars', name: 'Name (A–Z)' },
+    showForks: 'Show forks', all: 'All', featured: 'Featured', fork: 'fork', archived: 'archived',
+    noDesc: 'No description yet. Click to read the README.',
+    updated: (t) => `Updated ${t}`,
+    code: 'Code', demo: 'Live demo', viewOnGithub: 'View on GitHub', close: 'Close',
+    noReadme: 'This repo has no README yet.',
+    readmeError: (s) => `Couldn't load README (${s}).`,
+    rateLimit: 'GitHub rate limit reached. Try again in a little while.',
+    fetchError: (s) => `GitHub returned an error (${s}).`,
+    openGithub: 'Open GitHub',
+    nothing: (q) => (q ? `Nothing matches “${q}”.` : 'Nothing matches these filters.'),
+    clear: 'Clear filters',
+    more: (n) => `Show more (${n} left)`,
+  },
+  contact: {
+    eyebrow: 'Get in touch',
+    titlePre: "Let's build ", titleHighlight: 'something great', titlePost: '',
+    subtitle: 'Have a project, a role, or just an idea? My inbox is always open.',
+    email: 'Email', copy: 'Copy email',
+    name: 'Your name', yourEmail: 'Your email', message: 'Message', send: 'Send message',
+    opening: 'Opening your email app…', copied: 'Email copied to clipboard',
+    subject: (n) => `Portfolio enquiry from ${n}`,
+  },
+  footer: { builtWith: 'Built with React & MUI', hire: 'Hire me' },
+};
+
+const ja = {
+  meta: { title: 'Sachindra Kr. Thakur · モバイル／クロスプラットフォームエンジニア' },
+  nav: {
+    home: 'ホーム', services: 'サービス', skills: 'スキル', projects: 'プロジェクト', contact: 'お問い合わせ',
+    openMenu: 'メニューを開く', closeMenu: 'メニューを閉じる', language: '言語', backToTop: 'トップへ戻る',
+  },
+  hero: {
+    status: '新規プロジェクト受付中',
+    pre: 'こんにちは、',
+    post: 'です。',
+    roles: ['Androidエンジニア', 'Kotlin Multiplatform開発者', 'Flutter開発者', 'フルスタック開発者'],
+    intro: 'デザイン、コード、AIを融合させたシームレスなデジタル体験をつくっています。モバイルアプリからフルスタックWebまで、Kotlin・Compose・クロスプラットフォーム技術を駆使して、アイデアを美しくスケーラブルなプロダクトへと形にします。',
+    more: 'モダンなUI/UX、クラウドネイティブなソリューション、AIの統合を得意とし、スマートでユーザー中心のアプリを提供しています。Kotlin Multiplatform、Flutter、クラウドAPIなど幅広い技術を扱い、高速なプロトタイピング、クリーンなコード、チームとの協働を通じて、際立つプロダクトのリリースに取り組んでいます。',
+    showMore: '詳しく見る', showLess: '閉じる',
+    viewWork: '制作実績を見る', cv: 'CVをダウンロード', scroll: '下へスクロール',
+  },
+  services: {
+    eyebrow: 'できること', title: 'サービス',
+    subtitle: 'アイデアからリリースまで、モバイル・Web・クラウドを横断してサポートします。',
+    items: [
+      { title: 'モバイルアプリ開発', description: 'Kotlin、Jetpack Compose、Flutterを用いたクロスプラットフォーム／ネイティブアプリ開発。スケーラブルで高性能、そして美しいアプリを届けます。' },
+      { title: 'Web開発', description: 'React・MUIを用いた、モダンでレスポンシブなWebアプリケーション。優れたUI/UXを追求します。' },
+      { title: 'API・クラウド連携', description: 'REST API、クラウドサービス、AIエージェントをシームレスに統合し、インテリジェントでつながるソリューションを実現します。' },
+      { title: 'UI/UXデザイン', description: 'アクセシビリティ、パフォーマンス、セキュリティを重視した、クリーンでユーザー中心のデザイン。' },
+    ],
+  },
+  skills: {
+    eyebrow: 'ツールボックス', title: 'スキル・技術',
+    subtitle: '日々の開発で使っている言語、フレームワーク、ツールです。',
+    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', Backend: 'バックエンド・クラウド', Tools: 'ツール' },
+  },
+  projects: {
+    eyebrow: 'オープンソース', title: 'プロジェクト',
+    subtitlePre: '', subtitlePost: ' からリアルタイムで取得しています。カードをクリックするとREADMEを表示します。',
+    stats: { repos: '公開リポジトリ', stars: '獲得スター', forks: 'フォーク', languages: '言語' },
+    search: 'プロジェクトやトピックを検索…',
+    sort: { featured: 'おすすめ順', updated: '更新が新しい順', stars: 'スターが多い順', name: '名前順（A–Z）' },
+    showForks: 'フォークを表示', all: 'すべて', featured: 'おすすめ', fork: 'フォーク', archived: 'アーカイブ',
+    noDesc: 'まだ説明がありません。クリックしてREADMEをご覧ください。',
+    updated: (t) => `${t}に更新`,
+    code: 'コード', demo: 'デモを見る', viewOnGithub: 'GitHubで見る', close: '閉じる',
+    noReadme: 'このリポジトリにはまだREADMEがありません。',
+    readmeError: (s) => `READMEを読み込めませんでした（${s}）。`,
+    rateLimit: 'GitHubのリクエスト上限に達しました。しばらくしてからもう一度お試しください。',
+    fetchError: (s) => `GitHubからエラーが返されました（${s}）。`,
+    openGithub: 'GitHubを開く',
+    nothing: (q) => (q ? `「${q}」に一致するプロジェクトはありません。` : '条件に一致するプロジェクトはありません。'),
+    clear: 'フィルターをクリア',
+    more: (n) => `さらに表示（残り${n}件）`,
+  },
+  contact: {
+    eyebrow: 'お問い合わせ',
+    titlePre: '一緒に', titleHighlight: '素晴らしいもの', titlePost: 'をつくりましょう',
+    subtitle: 'プロジェクトのご相談、採用のお話、アイデアの共有など、お気軽にご連絡ください。',
+    email: 'メール', copy: 'メールアドレスをコピー',
+    name: 'お名前', yourEmail: 'メールアドレス', message: 'メッセージ', send: '送信する',
+    opening: 'メールアプリを開いています…', copied: 'メールアドレスをコピーしました',
+    subject: (n) => `ポートフォリオからのお問い合わせ（${n}様）`,
+  },
+  footer: { builtWith: 'React & MUIで制作', hire: 'お仕事依頼' },
+};
+
+const ne = {
+  meta: { title: 'Sachindra Kr. Thakur · मोबाइल तथा क्रस-प्लेटफर्म इन्जिनियर' },
+  nav: {
+    home: 'गृहपृष्ठ', services: 'सेवाहरू', skills: 'सीपहरू', projects: 'परियोजनाहरू', contact: 'सम्पर्क',
+    openMenu: 'मेनु खोल्नुहोस्', closeMenu: 'मेनु बन्द गर्नुहोस्', language: 'भाषा', backToTop: 'माथि फर्कनुहोस्',
+  },
+  hero: {
+    status: 'नयाँ परियोजनाका लागि उपलब्ध',
+    pre: 'नमस्ते, म ',
+    post: ' हुँ',
+    roles: ['एन्ड्रोइड इन्जिनियर', 'Kotlin Multiplatform डेभलपर', 'Flutter डेभलपर', 'फुल-स्ट्याक डेभलपर'],
+    intro: 'म डिजाइन, कोड र AI लाई जोडेर सहज डिजिटल अनुभवहरू निर्माण गर्छु। मोबाइल एपदेखि फुल-स्ट्याक वेबसम्म, Kotlin, Compose र क्रस-प्लेटफर्म प्रविधि प्रयोग गरेर विचारहरूलाई सुन्दर र स्केलेबल उत्पादनमा बदल्छु।',
+    more: 'आधुनिक UI/UX, क्लाउड-नेटिभ समाधान, र AI एकीकरणमार्फत स्मार्ट तथा प्रयोगकर्ता-केन्द्रित एपहरू बनाउनु मेरो विशेषता हो। Kotlin Multiplatform, Flutter र क्लाउड API मेरा मुख्य औजार हुन्। छिटो प्रोटोटाइपिङ, सफा कोड, र टिमसँगको सहकार्यमार्फत फरक देखिने उत्पादनहरू सार्वजनिक गर्न मलाई रमाइलो लाग्छ।',
+    showMore: 'मेरो बारेमा थप', showLess: 'कम देखाउनुहोस्',
+    viewWork: 'मेरा कामहरू हेर्नुहोस्', cv: 'CV डाउनलोड गर्नुहोस्', scroll: 'तल स्क्रोल गर्नुहोस्',
+  },
+  services: {
+    eyebrow: 'म के गर्छु', title: 'सेवाहरू',
+    subtitle: 'विचारदेखि तयार उत्पादनसम्म, मोबाइल, वेब र क्लाउडमा।',
+    items: [
+      { title: 'मोबाइल एप विकास', description: 'Kotlin, Jetpack Compose र Flutter प्रयोग गरी क्रस-प्लेटफर्म तथा नेटिभ मोबाइल एपहरू। स्केलेबल, छिटो र सुन्दर।' },
+      { title: 'वेब विकास', description: 'React र MUI प्रयोग गरी उत्कृष्ट UI/UX सहितका आधुनिक, रेस्पोन्सिभ वेब एप्लिकेसनहरू।' },
+      { title: 'API र क्लाउड एकीकरण', description: 'बौद्धिक र जोडिएका समाधानहरूका लागि REST API, क्लाउड सेवा र AI एजेन्टहरूको सहज एकीकरण।' },
+      { title: 'UI/UX डिजाइन', description: 'पहुँचयोग्यता, कार्यसम्पादन र सुरक्षामा केन्द्रित, सफा र प्रयोगकर्ता-केन्द्रित डिजाइन।' },
+    ],
+  },
+  skills: {
+    eyebrow: 'औजारहरू', title: 'सीप र प्रविधि',
+    subtitle: 'म दैनिक रूपमा प्रयोग गर्ने भाषा, फ्रेमवर्क र औजारहरू।',
+    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', Backend: 'ब्याकएन्ड र क्लाउड', Tools: 'औजार' },
+  },
+  projects: {
+    eyebrow: 'ओपन सोर्स', title: 'परियोजनाहरू',
+    subtitlePre: '', subtitlePost: ' बाट सिधै ल्याइएको। README पढ्न कुनै पनि कार्डमा क्लिक गर्नुहोस्।',
+    stats: { repos: 'सार्वजनिक रिपोजिटरी', stars: 'प्राप्त स्टार', forks: 'फोर्क', languages: 'भाषाहरू' },
+    search: 'परियोजना वा विषय खोज्नुहोस्…',
+    sort: { featured: 'विशेष पहिले', updated: 'हालै अपडेट गरिएको', stars: 'धेरै स्टार', name: 'नाम (A–Z)' },
+    showForks: 'फोर्कहरू देखाउनुहोस्', all: 'सबै', featured: 'विशेष', fork: 'फोर्क', archived: 'संग्रहित',
+    noDesc: 'अहिलेसम्म विवरण छैन। README पढ्न क्लिक गर्नुहोस्।',
+    updated: (t) => `${t} अपडेट गरिएको`,
+    code: 'कोड', demo: 'लाइभ डेमो', viewOnGithub: 'GitHub मा हेर्नुहोस्', close: 'बन्द गर्नुहोस्',
+    noReadme: 'यो रिपोजिटरीमा अहिलेसम्म README छैन।',
+    readmeError: (s) => `README लोड गर्न सकिएन (${s})।`,
+    rateLimit: 'GitHub को अनुरोध सीमा पुग्यो। केही बेरपछि फेरि प्रयास गर्नुहोस्।',
+    fetchError: (s) => `GitHub ले त्रुटि फर्कायो (${s})।`,
+    openGithub: 'GitHub खोल्नुहोस्',
+    nothing: (q) => (q ? `“${q}” सँग मेल खाने केही भेटिएन।` : 'यी फिल्टरसँग मेल खाने केही भेटिएन।'),
+    clear: 'फिल्टर हटाउनुहोस्',
+    more: (n) => `थप देखाउनुहोस् (${n} बाँकी)`,
+  },
+  contact: {
+    eyebrow: 'सम्पर्कमा रहनुहोस्',
+    titlePre: 'सँगै ', titleHighlight: 'केही उत्कृष्ट', titlePost: ' बनाऔं',
+    subtitle: 'कुनै परियोजना, जागिर वा नयाँ विचार छ? मेरो इनबक्स सधैं खुला छ।',
+    email: 'इमेल', copy: 'इमेल कपी गर्नुहोस्',
+    name: 'तपाईंको नाम', yourEmail: 'तपाईंको इमेल', message: 'सन्देश', send: 'सन्देश पठाउनुहोस्',
+    opening: 'तपाईंको इमेल एप खुल्दैछ…', copied: 'इमेल क्लिपबोर्डमा कपी भयो',
+    subject: (n) => `${n} बाट पोर्टफोलियो सम्बन्धी सोधपुछ`,
+  },
+  footer: { builtWith: 'React र MUI बाट निर्मित', hire: 'काममा लिनुहोस्' },
+};
+
+const DICTS = { en, ja, ne };
+const STORAGE_KEY = 'portfolio-lang';
+
+function detectLanguage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && DICTS[saved]) return saved;
+  } catch (_) { /* storage blocked */ }
+  const nav = (navigator.languages || [navigator.language || 'en']).map((l) => l.toLowerCase());
+  for (const l of nav) {
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('ne')) return 'ne';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+
+const I18nContext = createContext(null);
+
+export function LanguageProvider({ children }) {
+  const [lang, setLangState] = useState(detectLanguage);
+
+  const setLang = (code) => {
+    if (!DICTS[code]) return;
+    setLangState(code);
+    try { localStorage.setItem(STORAGE_KEY, code); } catch (_) { /* ignore */ }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = DICTS[lang].meta.title;
+  }, [lang]);
+
+  const value = useMemo(() => {
+    const meta = LANGUAGES.find((l) => l.code === lang);
+    const rtf = new Intl.RelativeTimeFormat(meta.locale, { numeric: 'auto' });
+    const timeAgo = (iso) => {
+      const s = (new Date(iso).getTime() - Date.now()) / 1000;
+      const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+      for (const [u, sec] of units) {
+        if (Math.abs(s) >= sec) return rtf.format(Math.round(s / sec), u);
+      }
+      return rtf.format(0, 'second');
+    };
+    return { lang, setLang, t: DICTS[lang], locale: meta.locale, timeAgo };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error('useI18n must be used inside <LanguageProvider>');
+  return ctx;
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { useI18n } from '../i18n';
 import { useReveal, spotlightHandlers, SectionHeader, sectionSx } from './ui';
 
 // Edit freely: these are the tools shown in the Skills section.
@@ -17,10 +18,10 @@ const SKILLS = [
   { name: 'JavaScript', group: 'Web', color: '#f1e05a' },
   { name: 'HTML & CSS', group: 'Web', color: '#e34c26' },
   { name: 'Material UI', group: 'Web', color: '#007FFF' },
-  { name: 'REST APIs', group: 'Backend & Cloud', color: '#ffd54f' },
-  { name: 'Firebase', group: 'Backend & Cloud', color: '#FFCA28' },
-  { name: 'Cloud services', group: 'Backend & Cloud', color: '#4fc3f7' },
-  { name: 'AI integration', group: 'Backend & Cloud', color: '#a78bfa' },
+  { name: 'REST APIs', group: 'Backend', color: '#ffd54f' },
+  { name: 'Firebase', group: 'Backend', color: '#FFCA28' },
+  { name: 'Cloud services', group: 'Backend', color: '#4fc3f7' },
+  { name: 'AI integration', group: 'Backend', color: '#a78bfa' },
   { name: 'Git & GitHub', group: 'Tools', color: '#F05032' },
   { name: 'Android Studio', group: 'Tools', color: '#3DDC84' },
   { name: 'Figma', group: 'Tools', color: '#F24E1E' },
@@ -31,12 +32,13 @@ const GROUPS = ['All', ...Array.from(new Set(SKILLS.map((s) => s.group)))];
 
 const Skills = () => {
   const ref = useReveal();
+  const { t } = useI18n();
   const [group, setGroup] = useState('All');
 
   return (
     <Box id="skills" component="section" ref={ref} sx={sectionSx}>
       <Box sx={{ maxWidth: 1000, mx: 'auto' }}>
-        <SectionHeader eyebrow="Toolbox" title="Skills & Tech" subtitle="The languages, frameworks, and tools I reach for every day." />
+        <SectionHeader eyebrow={t.skills.eyebrow} title={t.skills.title} subtitle={t.skills.subtitle} />
 
         {/* Segmented filter */}
         <Box className="reveal" sx={{ display: 'flex', justifyContent: 'center', mb: 5 }}>
@@ -50,7 +52,7 @@ const Skills = () => {
                   transition: 'all 0.25s',
                   '&:hover': { color: group === g ? '#0a0e18' : 'var(--text-primary)' },
                 }}>
-                {g}
+                {t.skills.groups[g] || g}
               </Box>
             ))}
           </Box>
@@ -69,7 +71,7 @@ const Skills = () => {
                 <Box className="skill-dot" sx={{ width: 12, height: 12, borderRadius: '50%', flexShrink: 0, background: s.color, transition: 'box-shadow 0.3s' }} />
                 <Box sx={{ minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 600, fontSize: '0.98rem', lineHeight: 1.3 }}>{s.name}</Typography>
-                  <Typography sx={{ color: 'var(--text-secondary)', fontSize: '0.76rem' }}>{s.group}</Typography>
+                  <Typography sx={{ color: 'var(--text-secondary)', fontSize: '0.76rem' }}>{t.skills.groups[s.group] || s.group}</Typography>
                 </Box>
               </Box>
             );

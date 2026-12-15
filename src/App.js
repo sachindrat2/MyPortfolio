@@ -13,6 +13,7 @@ import Services from './components/Services';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import { LanguageProvider, useI18n } from './i18n';
 
 const theme = createTheme({
   palette: {
@@ -25,12 +26,13 @@ const theme = createTheme({
     text: { primary: '#e8eefc', secondary: '#9aa8c7' },
   },
   typography: {
-    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    fontFamily: "'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
   },
   shape: { borderRadius: 12 },
 });
 
-function App() {
+function Shell() {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -40,8 +42,6 @@ function App() {
   }, []);
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
       <div className="App">
         <AnimatedBackground />
         <Navbar />
@@ -56,22 +56,32 @@ function App() {
         <footer className="site-footer">
           <span>&copy; {new Date().getFullYear()} Sachindra Kr. Thakur</span>
           <span className="dot-sep">•</span>
-          <span>Built with React &amp; MUI</span>
+          <span>{t.footer.builtWith}</span>
         </footer>
 
         {/* Floating actions */}
         <Box sx={{ position: 'fixed', right: { xs: 16, md: 28 }, bottom: { xs: 16, md: 28 }, zIndex: 1100, display: 'flex', flexDirection: 'column', gap: 1.5, alignItems: 'flex-end' }}>
           <Zoom in={scrolled}>
-            <Fab size="small" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            <Fab size="small" aria-label={t.nav.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               sx={{ bgcolor: 'var(--glass-strong)', color: 'var(--text-primary)', border: '1px solid var(--border)', backdropFilter: 'blur(10px)', '&:hover': { bgcolor: 'var(--muted)' } }}>
               <KeyboardArrowUpIcon />
             </Fab>
           </Zoom>
           <a href="mailto:sachindrathakur570@gmail.com" className="hire-btn">
-            <span className="status-dot" /> Hire me
+            <span className="status-dot" /> {t.footer.hire}
           </a>
         </Box>
       </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <LanguageProvider>
+        <Shell />
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

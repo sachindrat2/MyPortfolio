@@ -11,11 +11,10 @@ import DownloadIcon from '@mui/icons-material/Download';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useReveal, spotlightHandlers } from './ui';
+import { useI18n } from '../i18n';
 import './About.css';
 
 const PUBLIC = process.env.PUBLIC_URL || '';
-
-const ROLES = ['Android Engineer', 'Kotlin Multiplatform Dev', 'Flutter Developer', 'Full-stack Builder'];
 
 const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/sachindrat2', icon: <GitHubIcon /> },
@@ -35,6 +34,9 @@ function useTypewriter(words, speed = 70, pause = 1600) {
   const [i, setI] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
+  // Restart cleanly when the language (and so the word list) changes.
+  useEffect(() => { setText(''); setI(0); setDeleting(false); }, [words]);
+
   useEffect(() => {
     const word = words[i % words.length];
     let t;
@@ -49,7 +51,8 @@ function useTypewriter(words, speed = 70, pause = 1600) {
 
 const About = () => {
   const ref = useReveal();
-  const role = useTypewriter(ROLES);
+  const { t } = useI18n();
+  const role = useTypewriter(t.hero.roles);
   const [showMore, setShowMore] = useState(false);
 
   return (
@@ -59,13 +62,13 @@ const About = () => {
         {/* Text */}
         <Box sx={{ textAlign: { xs: 'center', md: 'left' }, order: { xs: 2, md: 1 } }}>
           <Box className="reveal status-pill" sx={{ mx: { xs: 'auto', md: 0 } }}>
-            <span className="status-dot" /> Available for new projects
+            <span className="status-dot" /> {t.hero.status}
           </Box>
 
           <Typography component="h1" className="reveal" style={{ '--delay': '80ms' }}
             sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: { xs: '2.6rem', sm: '3.4rem', md: '4.2rem' }, lineHeight: 1.05, mt: 3, mb: 2 }}>
-            Hi, I'm <span className="gradient-text">Sachindra</span>
-            <br />Kr. Thakur
+            {t.hero.pre}<span className="gradient-text">Sachindra</span>
+            <br />Kr. Thakur{t.hero.post}
           </Typography>
 
           <Typography className="reveal" style={{ '--delay': '160ms' }}
@@ -76,35 +79,32 @@ const About = () => {
 
           <Typography className="reveal" style={{ '--delay': '240ms' }}
             sx={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.75, maxWidth: 560, mx: { xs: 'auto', md: 0 } }}>
-            I craft seamless digital experiences that blend design, code, and AI. From mobile apps to full-stack web,
-            I turn ideas into beautiful, scalable products using Kotlin, Compose, and cross-platform tech.
+            {t.hero.intro}
           </Typography>
           <Box sx={{ display: 'grid', gridTemplateRows: showMore ? '1fr' : '0fr', transition: 'grid-template-rows 0.4s ease' }}>
             <Typography sx={{ overflow: 'hidden', color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.75, maxWidth: 560, mx: { xs: 'auto', md: 0 }, pt: showMore ? 2 : 0 }}>
-              I specialize in modern UI/UX, cloud-native solutions, and integrating AI to deliver smart, user-focused apps.
-              My toolkit spans Kotlin Multiplatform, Flutter, and cloud APIs. I thrive on rapid prototyping, clean code,
-              and collaborating with teams to launch products that stand out.
+              {t.hero.more}
             </Typography>
           </Box>
           <Button onClick={() => setShowMore((v) => !v)} size="small" sx={{ textTransform: 'none', mt: 1, color: 'var(--primary)', px: 0 }}>
-            {showMore ? 'Show less' : 'More about me'}
+            {showMore ? t.hero.showLess : t.hero.showMore}
           </Button>
 
           <Box className="reveal" style={{ '--delay': '320ms' }}
             sx={{ display: 'flex', gap: 2, mt: 4, flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}>
             <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               className="btn-primary">
-              View my work
+              {t.hero.viewWork}
             </Button>
             <Button variant="outlined" startIcon={<DownloadIcon />} href={`${PUBLIC}/cv.pdf`} download className="btn-ghost">
-              Download CV
+              {t.hero.cv}
             </Button>
           </Box>
 
           <Box className="reveal" style={{ '--delay': '400ms' }}
             sx={{ display: 'flex', gap: 1.5, mt: 4, justifyContent: { xs: 'center', md: 'flex-start' } }}>
             {SOCIALS.map((s) => (
-              <Tooltip key={s.label} title={s.label}>
+              <Tooltip key={s.label} title={s.label === 'Email' ? t.contact.email : s.label}>
                 <IconButton component="a" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn">
                   {s.icon}
                 </IconButton>
@@ -127,7 +127,7 @@ const About = () => {
         </Box>
       </Box>
 
-      <Box component="button" aria-label="Scroll down" className="scroll-cue"
+      <Box component="button" aria-label={t.hero.scroll} className="scroll-cue"
         onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
         <KeyboardArrowDownIcon />
       </Box>

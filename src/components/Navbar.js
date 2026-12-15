@@ -4,13 +4,15 @@ import IconButton from '@mui/material/IconButton';
 import Drawer from '@mui/material/Drawer';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useI18n } from '../i18n';
 
 const navLinks = [
-  { label: 'Home', id: 'about' },
-  { label: 'Services', id: 'services' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Contact', id: 'contact' },
+  { key: 'home', id: 'about' },
+  { key: 'services', id: 'services' },
+  { key: 'skills', id: 'skills' },
+  { key: 'projects', id: 'projects' },
+  { key: 'contact', id: 'contact' },
 ];
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -32,6 +34,7 @@ const linkSx = (active) => ({
 });
 
 const Navbar = () => {
+  const { t } = useI18n();
   const [active, setActive] = useState('about');
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -83,32 +86,35 @@ const Navbar = () => {
         >
           <Box component="button" onClick={() => scrollTo('about')}
             sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.15rem', mr: { md: 2 }, background: 'none', border: 0, cursor: 'pointer', p: 0 }}
-            className="gradient-text" aria-label="Back to top">
+            className="gradient-text" aria-label={t.nav.backToTop}>
             ST.
           </Box>
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5 }}>
             {navLinks.map((l) => (
               <Box key={l.id} component="button" onClick={() => scrollTo(l.id)} sx={linkSx(active === l.id)} aria-current={active === l.id ? 'true' : undefined}>
-                {l.label}
+                {t.nav[l.key]}
               </Box>
             ))}
           </Box>
-          <IconButton onClick={() => setDrawerOpen(true)} aria-label="Open menu" sx={{ display: { md: 'none' }, color: 'var(--text-primary)' }}>
-            <MenuIcon />
-          </IconButton>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: { md: 1 } }}>
+            <LanguageSwitcher />
+            <IconButton onClick={() => setDrawerOpen(true)} aria-label={t.nav.openMenu} sx={{ display: { md: 'none' }, color: 'var(--text-primary)' }}>
+              <MenuIcon />
+            </IconButton>
+          </Box>
         </Box>
       </Box>
 
       <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}
         PaperProps={{ sx: { width: 260, bgcolor: 'var(--glass-strong)', backgroundImage: 'none', backdropFilter: 'blur(14px)', borderLeft: '1px solid var(--border)', p: 2 } }}>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
-          <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{ color: 'var(--text-primary)' }}><CloseIcon /></IconButton>
+          <IconButton onClick={() => setDrawerOpen(false)} aria-label={t.nav.closeMenu} sx={{ color: 'var(--text-primary)' }}><CloseIcon /></IconButton>
         </Box>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           {navLinks.map((l) => (
             <Box key={l.id} component="button" onClick={() => { setDrawerOpen(false); setTimeout(() => scrollTo(l.id), 150); }}
               sx={{ ...linkSx(active === l.id), textAlign: 'left', fontSize: '1.1rem', py: 1.5 }}>
-              {l.label}
+              {t.nav[l.key]}
             </Box>
           ))}
         </Box>

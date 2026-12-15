@@ -24,6 +24,7 @@ import LaunchIcon from '@mui/icons-material/Launch';
 import CloseIcon from '@mui/icons-material/Close';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import { useReveal, SectionHeader, sectionSx } from './ui';
+import { useI18n } from '../i18n';
 import './Projects.css';
 
 /* ------------------------------------------------------------------ */
@@ -49,16 +50,6 @@ const LANG_COLORS = {
 };
 const langColor = (l) => LANG_COLORS[l] || '#8b9bb4';
 
-const timeAgo = (iso) => {
-  const s = (Date.now() - new Date(iso).getTime()) / 1000;
-  const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
-  for (const [u, sec] of units) {
-    const n = Math.floor(s / sec);
-    if (n >= 1) return `${n} ${u}${n > 1 ? 's' : ''} ago`;
-  }
-  return 'just now';
-};
-
 const prettyName = (name) => name.replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
 
 /* ------------------------------------------------------------------ */
@@ -81,8 +72,8 @@ function useGithubRepos() {
       headers: { Accept: 'application/vnd.github+json' },
     })
       .then(async (res) => {
-        if (res.status === 403) throw new Error('GitHub rate limit reached. Try again in a little while.');
-        if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
+        if (res.status === 403) throw Object.assign(new Error('rate'), { code: 'rate' });
+        if (!res.ok) throw Object.assign(new Error('http'), { code: 'http', status: res.status });
         return res.json();
       })
       .then((data) => {
@@ -107,7 +98,7 @@ function useGithubRepos() {
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), repos })); } catch (_) { /* quota */ }
         setState({ repos, loading: false, error: null });
       })
-      .catch((err) => !cancelled && setState({ repos: [], loading: false, error: err.message }));
+      .catch((err) => !cancelled && setState({ repos: [], loading: false, error: { code: err.code || 'http', status: err.status || err.message } }));
 
     return () => { cancelled = true; };
   }, []);
@@ -127,6 +118,7 @@ const glass = {
 };
 
 function StatsStrip({ repos }) {
+  const { t } = useI18n();
   const stars = repos.reduce((a, r) => a + r.stars, 0);
   const forks = repos.reduce((a, r) => a + r.forks, 0);
   const langCounts = repos.reduce((acc, r) => {
@@ -137,10 +129,10 @@ function StatsStrip({ repos }) {
   const langs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
   const stats = [
-    { label: 'Public repos', value: repos.length },
-    { label: 'Stars earned', value: stars },
-    { label: 'Forks', value: forks },
-    { label: 'Languages', value: Object.keys(langCounts).length },
+    { label: t.projects.stats.repos, value: repos.length },
+    { label: t.projects.stats.stars, value: stars },
+    { label: t.projects.stats.forks, value: forks },
+    { label: t.projects.stats.languages, value: Object.keys(langCounts).length },
   ];
 
   return (
@@ -177,6 +169,7 @@ function StatsStrip({ repos }) {
 }
 
 function RepoCard({ repo, index, featured, onOpen, onTopic }) {
+  const { t, timeAgo } = useI18n();
   const ref = useRef(null);
 
   // Subtle 3D tilt that follows the cursor.
@@ -209,16 +202,16 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
           {prettyName(repo.name)}
         </Typography>
         {featured && (
-          <Tooltip title="Featured">
+          <Tooltip title={t.projects.featured}>
             <PushPinIcon sx={{ fontSize: 18, color: 'var(--accent)', mt: 0.3 }} />
           </Tooltip>
         )}
-        {repo.fork && <Chip label="fork" size="small" variant="outlined" sx={{ height: 20, color: 'var(--text-secondary)' }} />}
-        {repo.archived && <Chip label="archived" size="small" variant="outlined" sx={{ height: 20, color: 'var(--text-secondary)' }} />}
+        {repo.fork && <Chip label={t.projects.fork} size="small" variant="outlined" sx={{ height: 20, color: 'var(--text-secondary)' }} />}
+        {repo.archived && <Chip label={t.projects.archived} size="small" variant="outlined" sx={{ height: 20, color: 'var(--text-secondary)' }} />}
       </Box>
 
       <Typography sx={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.55, mb: 2, flex: 1 }}>
-        {repo.description || 'No description yet. Click to read the README.'}
+        {repo.description || t.projects.noDesc}
       </Typography>
 
       {repo.topics.length > 0 && (
@@ -244,17 +237,17 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
         )}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}><StarIcon sx={{ fontSize: 16 }} />{repo.stars}</Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}><CallSplitIcon sx={{ fontSize: 16 }} />{repo.forks}</Box>
-        <Box sx={{ ml: 'auto' }}>Updated {timeAgo(repo.updated)}</Box>
+        <Box sx={{ ml: 'auto' }}>{t.projects.updated(timeAgo(repo.updated))}</Box>
       </Box>
 
       <Box sx={{ display: 'flex', gap: 1, mt: 2 }} onClick={(e) => e.stopPropagation()}>
         <Button size="small" variant="outlined" startIcon={<GitHubIcon />} href={repo.url} target="_blank" rel="noopener noreferrer" sx={{ textTransform: 'none', borderRadius: 3 }}>
-          Code
+          {t.projects.code}
         </Button>
         {repo.homepage && (
           <Button size="small" variant="contained" startIcon={<LaunchIcon />} href={repo.homepage} target="_blank" rel="noopener noreferrer"
             sx={{ textTransform: 'none', borderRadius: 3, background: 'linear-gradient(90deg, var(--secondary), var(--primary))' }}>
-            Live demo
+            {t.projects.demo}
           </Button>
         )}
       </Box>
@@ -263,6 +256,7 @@ function RepoCard({ repo, index, featured, onOpen, onTopic }) {
 }
 
 function ReadmeDialog({ repo, onClose }) {
+  const { t } = useI18n();
   const [html, setHtml] = useState(null);
   const [error, setError] = useState(null);
 
@@ -280,8 +274,8 @@ function ReadmeDialog({ repo, onClose }) {
       headers: { Accept: 'application/vnd.github.html+json' },
     })
       .then((res) => {
-        if (res.status === 404) throw new Error('This repo has no README yet.');
-        if (!res.ok) throw new Error(`Couldn't load README (${res.status}).`);
+        if (res.status === 404) throw Object.assign(new Error('none'), { code: 'none' });
+        if (!res.ok) throw Object.assign(new Error('http'), { code: 'http', status: res.status });
         return res.text();
       })
       .then((text) => {
@@ -294,7 +288,7 @@ function ReadmeDialog({ repo, onClose }) {
         try { sessionStorage.setItem(key, fixed); } catch (_) { /* quota */ }
         setHtml(fixed);
       })
-      .catch((e) => !cancelled && setError(e.message));
+      .catch((e) => !cancelled && setError({ code: e.code || 'http', status: e.status || e.message }));
 
     return () => { cancelled = true; };
   }, [repo]);
@@ -307,22 +301,26 @@ function ReadmeDialog({ repo, onClose }) {
           <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, pr: 6 }}>
             <GitHubIcon />
             <Box component="span" sx={{ fontWeight: 700 }}>{repo.name}</Box>
-            <IconButton aria-label="close" onClick={onClose} sx={{ position: 'absolute', right: 12, top: 12, color: 'var(--text-secondary)' }}>
+            <IconButton aria-label={t.projects.close} onClick={onClose} sx={{ position: 'absolute', right: 12, top: 12, color: 'var(--text-secondary)' }}>
               <CloseIcon />
             </IconButton>
           </DialogTitle>
           <DialogContent dividers sx={{ borderColor: 'rgba(80,120,220,0.18)' }}>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
               <Button size="small" variant="outlined" startIcon={<GitHubIcon />} href={repo.url} target="_blank" rel="noopener noreferrer" sx={{ textTransform: 'none' }}>
-                View on GitHub
+                {t.projects.viewOnGithub}
               </Button>
               {repo.homepage && (
                 <Button size="small" variant="contained" startIcon={<LaunchIcon />} href={repo.homepage} target="_blank" rel="noopener noreferrer" sx={{ textTransform: 'none' }}>
-                  Live demo
+                  {t.projects.demo}
                 </Button>
               )}
             </Box>
-            {error && <Alert severity="info" sx={{ bgcolor: 'rgba(79,195,247,0.08)' }}>{error}</Alert>}
+            {error && (
+              <Alert severity="info" sx={{ bgcolor: 'rgba(79,195,247,0.08)' }}>
+                {error.code === 'none' ? t.projects.noReadme : t.projects.readmeError(error.status)}
+              </Alert>
+            )}
             {!html && !error && (
               <>
                 <Skeleton variant="text" height={40} width="60%" />
@@ -344,6 +342,7 @@ function ReadmeDialog({ repo, onClose }) {
 /* ------------------------------------------------------------------ */
 const Projects = () => {
   const { repos, loading, error } = useGithubRepos();
+  const { t } = useI18n();
   const revealRef = useReveal();
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState('All');
@@ -392,14 +391,14 @@ const Projects = () => {
     <Box id="projects" component="section" ref={revealRef} sx={sectionSx}>
       <Box sx={{ maxWidth: 1150, mx: 'auto' }}>
         <SectionHeader
-          eyebrow="Open source"
-          title="Projects"
+          eyebrow={t.projects.eyebrow}
+          title={t.projects.title}
           subtitle={<>
-            Pulled live from{' '}
+            {t.projects.subtitlePre}
             <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
               github.com/{GITHUB_USER}
             </a>
-            . Click any card to read its README.
+            {t.projects.subtitlePost}
           </>}
         />
 
@@ -409,7 +408,7 @@ const Projects = () => {
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', mb: 2 }}>
           <TextField
             size="small"
-            placeholder="Search projects, topics…"
+            placeholder={t.projects.search}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             sx={{ flex: '1 1 260px', '& .MuiOutlinedInput-root': { bgcolor: 'var(--glass)', borderRadius: 3 } }}
@@ -417,14 +416,14 @@ const Projects = () => {
           />
           <Select size="small" value={sort} onChange={(e) => setSort(e.target.value)}
             sx={{ minWidth: 170, bgcolor: 'var(--glass)', borderRadius: 3 }}>
-            <MenuItem value="featured">Featured first</MenuItem>
-            <MenuItem value="updated">Recently updated</MenuItem>
-            <MenuItem value="stars">Most stars</MenuItem>
-            <MenuItem value="name">Name (A–Z)</MenuItem>
+            <MenuItem value="featured">{t.projects.sort.featured}</MenuItem>
+            <MenuItem value="updated">{t.projects.sort.updated}</MenuItem>
+            <MenuItem value="stars">{t.projects.sort.stars}</MenuItem>
+            <MenuItem value="name">{t.projects.sort.name}</MenuItem>
           </Select>
           <FormControlLabel
             control={<Switch checked={showForks} onChange={(e) => setShowForks(e.target.checked)} />}
-            label="Show forks"
+            label={t.projects.showForks}
             sx={{ color: 'var(--text-secondary)', mr: 0 }}
           />
         </Box>
@@ -433,7 +432,7 @@ const Projects = () => {
           {languages.map((l) => (
             <Chip
               key={l}
-              label={l}
+              label={l === 'All' ? t.projects.all : l}
               onClick={() => setLang(l)}
               icon={l !== 'All' ? <span className="lang-dot" style={{ background: langColor(l), marginLeft: 8 }} /> : undefined}
               variant={lang === l ? 'filled' : 'outlined'}
@@ -445,8 +444,8 @@ const Projects = () => {
 
         {error && (
           <Alert severity="warning" sx={{ mb: 3 }}
-            action={<Button color="inherit" size="small" href={`https://github.com/${GITHUB_USER}?tab=repositories`} target="_blank">Open GitHub</Button>}>
-            {error}
+            action={<Button color="inherit" size="small" href={`https://github.com/${GITHUB_USER}?tab=repositories`} target="_blank" rel="noopener noreferrer">{t.projects.openGithub}</Button>}>
+            {error.code === 'rate' ? t.projects.rateLimit : t.projects.fetchError(error.status)}
           </Alert>
         )}
 
@@ -473,15 +472,15 @@ const Projects = () => {
 
         {!loading && !error && filtered.length === 0 && (
           <Typography align="center" sx={{ color: 'var(--text-secondary)', mt: 4 }}>
-            Nothing matches “{query}”.{' '}
-            <Button size="small" onClick={() => { setQuery(''); setLang('All'); }}>Clear filters</Button>
+            {t.projects.nothing(query.trim())}{' '}
+            <Button size="small" onClick={() => { setQuery(''); setLang('All'); }}>{t.projects.clear}</Button>
           </Typography>
         )}
 
         {visible < filtered.length && (
           <Box sx={{ textAlign: 'center', mt: 4 }}>
             <Button variant="outlined" onClick={() => setVisible((v) => v + PAGE_SIZE)} sx={{ borderRadius: 4, px: 4, textTransform: 'none' }}>
-              Show more ({filtered.length - visible} left)
+              {t.projects.more(filtered.length - visible)}
             </Button>
           </Box>
         )}
