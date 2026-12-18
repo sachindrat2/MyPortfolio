@@ -14,7 +14,7 @@ export const LANGUAGES = [
 const en = {
   meta: { title: 'Sachindra Kr. Thakur · Software Engineer' },
   nav: {
-    home: 'Home', services: 'Services', skills: 'Skills', projects: 'Projects', contact: 'Contact',
+    home: 'Home', services: 'Services', experience: 'Experience', skills: 'Skills', projects: 'Projects', contact: 'Contact',
     openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', backToTop: 'Back to top',
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
   },
@@ -44,7 +44,38 @@ const en = {
   skills: {
     eyebrow: 'Toolbox', title: 'Skills & Tech',
     subtitle: 'The languages, frameworks, and tools I reach for every day.',
-    groups: { All: 'All', Mobile: 'Mobile', Web: 'Web', Enterprise: 'Enterprise', AI: 'AI & Agents', Backend: 'Cloud & DevOps', Tools: 'Tools' },
+    groups: { All: 'All', Mobile: 'Mobile', Architecture: 'Architecture', Web: 'Web', Enterprise: 'Enterprise', AI: 'AI & Agents', Backend: 'Backend & Cloud', Tools: 'Tools' },
+  },
+  experience: {
+    eyebrow: 'Career', title: 'Experience',
+    subtitle: '4+ years building mobile, backend, and enterprise software for clients in Japan and worldwide.',
+    present: 'Present', now: 'Current role',
+    duration: (y, m) => [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' '),
+    places: { japan: 'Japan', nepal: 'Nepal' },
+    degree: 'BSc in Computer Science & Information Technology (CSIT)',
+    jobs: [
+      { role: 'Software Engineer', points: [
+        'Develop enterprise Android apps with Kotlin and Jetpack Compose, integrating REST APIs via Retrofit.',
+        'Build and maintain backend APIs with Python and FastAPI, plus frontend components in React.',
+        'Work on OCR-based applications and handheld terminal systems for business operations.',
+        'Develop, debug, test, and migrate enterprise applications on OutSystems.',
+        'Work with cloud infrastructure and services on Microsoft Azure.',
+      ] },
+      { role: 'Software Engineer', points: [
+        'Developed and maintained mobile applications for international clients.',
+        'Implemented app features and integrated backend REST APIs alongside the backend team.',
+        'Improved performance, functionality, and user experience; supported debugging and testing.',
+      ] },
+      { role: 'Flutter Mobile Engineer', points: [
+        'Built Flutter and Dart mobile apps for Japanese clients.',
+        'Implemented localization, offline caching, and local data storage.',
+        'Integrated REST APIs and Firebase services.',
+      ] },
+      { role: 'Flutter Developer', points: [
+        'Worked on the Fonepay digital wallet application.',
+        'Assisted with Flutter UI development, API integration, maintenance, and new features.',
+      ] },
+    ],
   },
   projects: {
     eyebrow: 'Open source', title: 'Projects',
@@ -80,7 +111,7 @@ const en = {
 const ja = {
   meta: { title: 'Sachindra Kr. Thakur · ソフトウェアエンジニア' },
   nav: {
-    home: 'ホーム', services: 'サービス', skills: 'スキル', projects: 'プロジェクト', contact: 'お問い合わせ',
+    home: 'ホーム', services: 'サービス', experience: '経歴', skills: 'スキル', projects: 'プロジェクト', contact: 'お問い合わせ',
     openMenu: 'メニューを開く', closeMenu: 'メニューを閉じる', language: '言語', backToTop: 'トップへ戻る',
     toLight: 'ライトモードに切り替え', toDark: 'ダークモードに切り替え',
   },
@@ -110,7 +141,38 @@ const ja = {
   skills: {
     eyebrow: 'ツールボックス', title: 'スキル・技術',
     subtitle: '日々の開発で使っている言語、フレームワーク、ツールです。',
-    groups: { All: 'すべて', Mobile: 'モバイル', Web: 'Web', Enterprise: 'エンタープライズ', AI: 'AI・エージェント', Backend: 'クラウド・DevOps', Tools: 'ツール' },
+    groups: { All: 'すべて', Mobile: 'モバイル', Architecture: 'アーキテクチャ', Web: 'Web', Enterprise: 'エンタープライズ', AI: 'AI・エージェント', Backend: 'バックエンド・クラウド', Tools: 'ツール' },
+  },
+  experience: {
+    eyebrow: 'キャリア', title: '経歴',
+    subtitle: '日本および海外のクライアント向けに、モバイル・バックエンド・業務システムを4年以上開発してきました。',
+    present: '現在', now: '現職',
+    duration: (y, m) => [y && `${y}年`, m && `${m}ヶ月`].filter(Boolean).join(''),
+    places: { japan: '日本', nepal: 'ネパール' },
+    degree: 'コンピュータサイエンス・情報技術学士（BSc CSIT）',
+    jobs: [
+      { role: 'ソフトウェアエンジニア', points: [
+        'KotlinとJetpack Composeを用いた業務用Androidアプリを開発し、RetrofitでREST APIを連携。',
+        'PythonとFastAPIによるバックエンドAPI、Reactによるフロントエンドの開発・保守。',
+        'OCRを活用したアプリケーションやハンディターミナルシステムの開発。',
+        'OutSystemsによる業務アプリの開発・デバッグ・テスト・システム移行。',
+        'Microsoft Azureを用いたクラウド基盤・サービスの運用。',
+      ] },
+      { role: 'ソフトウェアエンジニア', points: [
+        '海外クライアント向けモバイルアプリの開発・保守。',
+        'バックエンドチームと連携し、アプリ機能の実装とREST APIの統合を担当。',
+        'パフォーマンス・機能・UXの改善、デバッグやテストのサポート。',
+      ] },
+      { role: 'Flutterモバイルエンジニア', points: [
+        '日本のクライアント向けにFlutter／Dartでモバイルアプリを開発。',
+        '多言語対応、オフラインキャッシュ、ローカルデータ保存を実装。',
+        'REST APIおよびFirebaseサービスを統合。',
+      ] },
+      { role: 'Flutter開発者', points: [
+        'デジタルウォレットアプリ「Fonepay」の開発に参加。',
+        'FlutterによるUI開発、API連携、保守、新機能の実装をサポート。',
+      ] },
+    ],
   },
   projects: {
     eyebrow: 'オープンソース', title: 'プロジェクト',
@@ -146,7 +208,7 @@ const ja = {
 const ne = {
   meta: { title: 'Sachindra Kr. Thakur · सफ्टवेयर इन्जिनियर' },
   nav: {
-    home: 'गृहपृष्ठ', services: 'सेवाहरू', skills: 'सीपहरू', projects: 'परियोजनाहरू', contact: 'सम्पर्क',
+    home: 'गृहपृष्ठ', services: 'सेवाहरू', experience: 'अनुभव', skills: 'सीपहरू', projects: 'परियोजनाहरू', contact: 'सम्पर्क',
     openMenu: 'मेनु खोल्नुहोस्', closeMenu: 'मेनु बन्द गर्नुहोस्', language: 'भाषा', backToTop: 'माथि फर्कनुहोस्',
     toLight: 'लाइट मोडमा बदल्नुहोस्', toDark: 'डार्क मोडमा बदल्नुहोस्',
   },
@@ -176,7 +238,38 @@ const ne = {
   skills: {
     eyebrow: 'औजारहरू', title: 'सीप र प्रविधि',
     subtitle: 'म दैनिक रूपमा प्रयोग गर्ने भाषा, फ्रेमवर्क र औजारहरू।',
-    groups: { All: 'सबै', Mobile: 'मोबाइल', Web: 'वेब', Enterprise: 'इन्टरप्राइज', AI: 'AI र एजेन्ट', Backend: 'क्लाउड र DevOps', Tools: 'औजार' },
+    groups: { All: 'सबै', Mobile: 'मोबाइल', Architecture: 'आर्किटेक्चर', Web: 'वेब', Enterprise: 'इन्टरप्राइज', AI: 'AI र एजेन्ट', Backend: 'ब्याकएन्ड र क्लाउड', Tools: 'औजार' },
+  },
+  experience: {
+    eyebrow: 'करियर', title: 'अनुभव',
+    subtitle: 'जापान र विश्वभरका ग्राहकहरूका लागि मोबाइल, ब्याकएन्ड र इन्टरप्राइज सफ्टवेयर निर्माणमा ४+ वर्षको अनुभव।',
+    present: 'हालसम्म', now: 'हालको भूमिका',
+    duration: (y, m) => [y && `${y} वर्ष`, m && `${m} महिना`].filter(Boolean).join(' '),
+    places: { japan: 'जापान', nepal: 'नेपाल' },
+    degree: 'कम्प्युटर साइन्स तथा सूचना प्रविधिमा स्नातक (BSc CSIT)',
+    jobs: [
+      { role: 'सफ्टवेयर इन्जिनियर', points: [
+        'Kotlin र Jetpack Compose प्रयोग गरी इन्टरप्राइज एन्ड्रोइड एप विकास, Retrofit मार्फत REST API एकीकरण।',
+        'Python र FastAPI मा ब्याकएन्ड API तथा React मा फ्रन्टएन्ड कम्पोनेन्ट निर्माण र मर्मत।',
+        'व्यावसायिक सञ्चालनका लागि OCR-आधारित एप र ह्यान्डहेल्ड टर्मिनल प्रणालीमा काम।',
+        'OutSystems मा इन्टरप्राइज एपको विकास, डिबगिङ, परीक्षण र प्रणाली माइग्रेसन।',
+        'Microsoft Azure मा क्लाउड पूर्वाधार र सेवाहरूसँग काम।',
+      ] },
+      { role: 'सफ्टवेयर इन्जिनियर', points: [
+        'अन्तर्राष्ट्रिय ग्राहकहरूका लागि मोबाइल एप विकास र मर्मत।',
+        'ब्याकएन्ड टिमसँग मिलेर एप फिचर र REST API एकीकरण।',
+        'कार्यसम्पादन, कार्यक्षमता र प्रयोगकर्ता अनुभवमा सुधार; डिबगिङ र परीक्षणमा सहयोग।',
+      ] },
+      { role: 'Flutter मोबाइल इन्जिनियर', points: [
+        'जापानी ग्राहकहरूका लागि Flutter र Dart मा मोबाइल एप विकास।',
+        'बहुभाषिक सुविधा, अफलाइन क्यासिङ र स्थानीय डाटा भण्डारण।',
+        'REST API र Firebase सेवाहरूको एकीकरण।',
+      ] },
+      { role: 'Flutter डेभलपर', points: [
+        'Fonepay डिजिटल वालेट एपमा काम।',
+        'Flutter UI विकास, API एकीकरण, मर्मत र नयाँ फिचरमा सहयोग।',
+      ] },
+    ],
   },
   projects: {
     eyebrow: 'ओपन सोर्स', title: 'परियोजनाहरू',

@@ -11,6 +11,7 @@ import { useI18n } from '../i18n';
 const navLinks = [
   { key: 'home', id: 'about' },
   { key: 'services', id: 'services' },
+  { key: 'experience', id: 'experience' },
   { key: 'skills', id: 'skills' },
   { key: 'projects', id: 'projects' },
   { key: 'contact', id: 'contact' },
